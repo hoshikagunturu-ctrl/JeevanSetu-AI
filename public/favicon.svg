@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="js-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4038AD" />
+      <stop offset="52%" stop-color="#B29AE8" />
+      <stop offset="100%" stop-color="#F08049" />
+    </linearGradient>
+    <linearGradient id="js-inner" x1="16" y1="42" x2="48" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF8F3" />
+      <stop offset="100%" stop-color="#FFD2AC" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#js-grad)" />
+  <!-- Bridge arch connecting families & voice -->
+  <path d="M14 40C14 27.85 22.06 18 32 18C41.94 18 50 27.85 50 40" stroke="url(#js-inner)" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M21 40C21 31.72 25.92 25 32 25C38.08 25 43 31.72 43 40" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2.2" stroke-linecap="round" />
+  <!-- Central protective node / voice pulse -->
+  <circle cx="32" cy="39" r="4.5" fill="#FFFFFF" />
+  <circle cx="14" cy="43" r="2.5" fill="#FFD2AC" />
+  <circle cx="50" cy="43" r="2.5" fill="#FFD2AC" />
+</svg>

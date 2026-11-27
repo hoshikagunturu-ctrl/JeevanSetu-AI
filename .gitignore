@@ -1,0 +1,20 @@
+# Dependencies & Build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit API keys)
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Temporary audio / logs
+*.wav
+*.webm
+*.log
+tmp/
+.DS_Store
+Thumbs.db

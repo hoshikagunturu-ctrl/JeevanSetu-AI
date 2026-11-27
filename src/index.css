@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --js-indigo: #4038AD;
+  --js-purple: #7954C8;
+  --js-lavender: #B29AE8;
+  --js-coral: #EAB0AC;
+  --js-orange: #F08049;
+  --js-peach: #FFD2AC;
+  --js-ivory: #FAF8F3;
+  --js-charcoal: #171717;
+  --js-white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: 'Manrope', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background-color: var(--js-ivory);
+    color: var(--js-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: 'Instrument Serif', Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--js-indigo);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Responsive editorial typography scale */
+.text-hero-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.35rem, 6.2vw, 6.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.text-section-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.text-feature-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+/* Signature Gradient Typography */
+.text-gradient-sunset {
+  background: linear-gradient(125deg, #4038AD 0%, #7954C8 35%, #B29AE8 62%, #F08049 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-compassion {
+  background: linear-gradient(125deg, #F08049 0%, #EAB0AC 55%, #7954C8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature Gradient Surfaces */
+.bg-mesh-sunset {
+  background-color: #FAF8F3;
+  background-image:
+    radial-gradient(at 14% 18%, rgba(64, 56, 173, 0.17) 0px, transparent 52%),
+    radial-gradient(at 84% 14%, rgba(240, 128, 73, 0.22) 0px, transparent 50%),
+    radial-gradient(at 56% 48%, rgba(178, 154, 232, 0.28) 0px, transparent 56%),
+    radial-gradient(at 86% 82%, rgba(255, 210, 172, 0.36) 0px, transparent 52%),
+    radial-gradient(at 15% 85%, rgba(234, 176, 172, 0.24) 0px, transparent 50%);
+}
+
+.bg-mesh-aurora {
+  background-color: #FAF8F3;
+  background-image:
+    radial-gradient(at 20% 25%, rgba(178, 154, 232, 0.26) 0px, transparent 55%),
+    radial-gradient(at 80% 30%, rgba(234, 176, 172, 0.28) 0px, transparent 52%),
+    radial-gradient(at 50% 85%, rgba(255, 210, 172, 0.34) 0px, transparent 55%);
+}
+
+.bg-mesh-indigo {
+  background-color: #1A1652;
+  background-image:
+    radial-gradient(at 18% 20%, rgba(121, 84, 200, 0.55) 0px, transparent 55%),
+    radial-gradient(at 85% 24%, rgba(240, 128, 73, 0.34) 0px, transparent 50%),
+    radial-gradient(at 60% 85%, rgba(178, 154, 232, 0.3) 0px, transparent 58%);
+}
+
+/* Subtle SVG Grain Texture Overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Animated Gradient Border Helper */
+.gradient-border-card {
+  position: relative;
+  background: linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, rgba(64, 56, 173, 0.38), rgba(178, 154, 232, 0.55), rgba(240, 128, 73, 0.45)) border-box;
+  border: 1px solid transparent;
+}
+
+.gradient-border-subtle {
+  position: relative;
+  background: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)) padding-box,
+    linear-gradient(135deg, rgba(178, 154, 232, 0.45), rgba(234, 176, 172, 0.45), rgba(255, 210, 172, 0.55)) border-box;
+  border: 1px solid transparent;
+}
+
+/* Animated Mesh Drift */
+@keyframes meshFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.03);
+  }
+}
+
+.animate-mesh-slow {
+  animation: meshFloat 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mesh-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
