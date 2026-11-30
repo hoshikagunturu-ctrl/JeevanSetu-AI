@@ -1,0 +1,129 @@
+name: Docker Compose Zero-Key Verification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docker-compose-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Confirm zero-key environment
+        run: |
+          test ! -f .env
+          test ! -f server/.env
+          docker compose config
+
+      - name: Build and start Docker Compose stack (zero-key)
+        run: docker compose up --build -d
+
+      - name: Wait for frontend & backend on port 3000
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/ >/dev/null && curl -fsS http://localhost:3000/api/health >/dev/null; then
+              echo "Stack ready on attempt $i"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Timed out waiting for http://localhost:3000"
+          exit 1
+
+      - name: Verify Homepage, SPA route & all core APIs on port 3000
+        run: |
+          node - <<'EOF'
+          const assert = require('node:assert/strict');
+
+          (async () => {
+            // 1. Homepage HTML
+            const homeRes = await fetch('http://localhost:3000/');
+            const homeHtml = await homeRes.text();
+            assert.equal(homeRes.status, 200);
+            assert.ok(homeHtml.includes('id="root"'), 'Missing React root div');
+            assert.ok(/JeevanSetu/i.test(homeHtml), 'Homepage must be JeevanSetu AI, not default Nginx page');
+            assert.ok(!/Welcome to nginx/i.test(homeHtml), 'Must not serve default Nginx welcome page');
+
+            // 2. SPA fallback route
+            const spaRes = await fetch('http://localhost:3000/assistant');
+            const spaHtml = await spaRes.text();
+            assert.equal(spaRes.status, 200);
+            assert.ok(spaHtml.includes('id="root"'));
+
+            // 3. Health check (zero-key mode)
+            const healthRes = await fetch('http://localhost:3000/api/health');
+            const health = await healthRes.json();
+            assert.equal(healthRes.status, 200);
+            assert.equal(health.status, 'ok');
+            assert.equal(health.mode, 'key-required');
+            assert.equal(health.integrations.sarvamVoice, false);
+            assert.equal(health.integrations.geminiReasoning, false);
+            assert.equal(health.knowledgeBase.schemeCount, 13);
+
+            // 4. Text Conversation + Health Card Intelligence
+            const c1 = await (await fetch('http://localhost:3000/api/voice/conversation', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ action: 'turn', userText: 'I have a health card', language: 'en' }),
+            })).json();
+            assert.equal(c1.ok, true);
+            assert.equal(c1.intent, 'health_card_identification');
+            assert.ok(c1.quickOptions.some((o) => o.label.includes('ABHA')));
+
+            const c2 = await (await fetch('http://localhost:3000/api/voice/conversation', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ action: 'turn', userText: 'ABHA card', language: 'en', state: c1.state }),
+            })).json();
+            assert.equal(c2.ok, true);
+            assert.ok(c2.actionPlan);
+
+            // 5. Financial Aid Assessment
+            const assess = await (await fetch('http://localhost:3000/api/schemes/assess', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({
+                context: { patientAge: 74, state: 'Andhra Pradesh', district: 'Guntur', rationCard: 'white_rice' },
+              }),
+            })).json();
+            assert.equal(assess.ok, true);
+            assert.ok(assess.assessments.some((s) => s.schemeId === 'ab-pmjay-vaya-vandana'));
+
+            // 6. Bill Shield Analysis
+            const bill = await (await fetch('http://localhost:3000/api/bill-shield/analyze', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({
+                items: [
+                  { id: '1', description: 'Lab Panel', category: 'Diagnostics', quantity: 2, unitPrice: 1000, billedAmount: 2500 },
+                  { id: '2', description: 'ICU Ward', category: 'Room & ICU', quantity: 2, unitPrice: 5000, billedAmount: 10000 },
+                ],
+                estimatedAmount: 9000,
+              }),
+            })).json();
+            assert.equal(bill.ok, true);
+            assert.equal(bill.levelCounts.RED, 1);
+            assert.equal(bill.levelCounts.AMBER, 1);
+
+            console.log('DOCKER_COMPOSE_VERIFICATION_PASSED', JSON.stringify({
+              healthMode: health.mode,
+              schemes: health.knowledgeBase.schemeCount,
+              redCount: bill.levelCounts.RED,
+              amberCount: bill.levelCounts.AMBER,
+            }));
+          })();
+          EOF
+
+      - name: Print container status and logs on failure
+        if: failure()
+        run: |
+          docker compose ps
+          docker compose logs --no-color
+
+      - name: Stop and remove containers
+        if: always()
+        run: docker compose down --volumes --remove-orphans
