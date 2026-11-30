@@ -67,6 +67,19 @@ test('Clean Bill Shield invoice returns ALL GREEN and 0 RED/AMBER findings', () 
   assert.equal(clean.confirmedDiscrepancyAmount, 0);
   assert.equal(clean.patientPayableAmount, 6500);
   assert.ok(/does not imply medical necessity/i.test(clean.explanationEn));
+
+  // Estimate-to-final-bill jump (>15%) with clean math MUST be AMBER (never RED)
+  const estimateJumpOnly = analyzeHospitalBill({
+    items: [
+      { id: 'e1', description: 'Twin-Sharing Bed (4 Days)', category: 'Room & ICU', quantity: 4, unitPrice: 2500, billedAmount: 10000 },
+      { id: 'e2', description: 'Surgery Package', category: 'Procedure', quantity: 1, unitPrice: 20000, billedAmount: 20000 },
+    ],
+    estimatedAmount: 22000,
+    declaredTotal: 30000,
+  });
+  assert.equal(estimateJumpOnly.levelCounts.RED, 0);
+  assert.equal(estimateJumpOnly.levelCounts.AMBER, 1);
+  assert.ok(estimateJumpOnly.findings.some((f) => f.id === 'amber-estimate-variance' && f.level === 'AMBER' && f.confirmed === false));
 });
 
 test('Voice assistant answers Bill Shield RED/AMBER/difference Q&A using attached activeBillSummary', () => {

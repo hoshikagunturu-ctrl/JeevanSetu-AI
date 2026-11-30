@@ -16,8 +16,8 @@
 2. **Flagship Three-Level Bill Shield (`/bill-shield`)**
    - Analyses itemized hospital statements from manual/editable table rows, `.txt`/`.csv` uploads, or **12 synthetic realistic hospital bills**.
    - Classifies every line item and finding transparently:
-     - **RED — Confirmed Calculation Difference**: provable arithmetic errors (`qty × unitPrice != billed`, GST/discount mismatches, estimate-vs-billed jumps >15%).
-     - **AMBER — To Clarify (Uncertain)**: possible duplicate entries on the same date, ambiguous consumables, unitemized lump-sum charges, or policy/consumable exclusion checks—never overstated as fraud.
+     - **RED — Confirmed Calculation Difference**: provable arithmetic errors (`qty × unitPrice != billed`, discount mismatches, or printed net final-bill math differences).
+     - **AMBER — To Clarify (Uncertain)**: estimate-to-final-bill increases (>15%, unless a separate arithmetic error exists), possible duplicate entries on the same date, ambiguous consumables, unitemized lump-sum charges, or policy/consumable exclusion checks—never overstated as fraud.
      - **GREEN — Mathematically Consistent (Verified Math)**: arithmetic checks out (explicitly noting that math consistency does not replace insurer/clinical necessity review).
    - Every RED/AMBER finding renders a **7-part bilingual explanation** (what was detected EN/TE, why it needs attention EN/TE, arithmetic/formula proof, what is still missing/uncertain, and polite hospital billing desk wording EN/TE).
    - Supports editable formal billing clarification letters, Download/Print/Copy audit reports, and **one-click Voice Assistant Bill Q&A handoff** (`Ask Voice Assistant About This Bill`).
@@ -131,17 +131,20 @@ node server/eval/runUniversalEvaluation.mjs
 
 ---
 
-## 3-Minute Hackathon Demonstration Script
+## YouTube Demonstration Script (Target: 2 Minutes 50 Seconds)
 
-1. **Opening (0:00–0:30)**: Open `http://localhost:5173/`. Highlight the Sarvam-inspired editorial layout, mission (*"Protecting families beyond treatment"*), and scroll briefly to **"Real Problems. Practical Solutions."** showing real Indian citizen healthcare journeys.
-2. **Demo 1 — Goal-First Health Card Intelligence & ABHA Clarification (0:30–1:15)**:
-   - Open `/assistant` (or `/demos` -> Health Card tab). Type or speak `"I have a health card"`.
-   - Show that JeevanSetu **does not** dump an age/ration questionnaire—it immediately asks which card is printed and offers selectable card chips (`PM-JAY`, `Dr. NTR Vaidya Seva`, `AP EHS`, `ABHA`, etc.) with an explicit Aadhaar/ABHA privacy reminder.
-   - Click **`ABHA Health ID`**. Show the immediate clear distinction: ABHA is a digital health ID—**not** cashless hospitalization insurance—alongside official portals (`abdm.gov.in`, `14555`, `104`).
-3. **Demo 2 — Adaptive Multi-Turn Navigation Across Ages & Telugu (1:15–2:10)**:
-   - Click **New Session** (or reset) -> type `"I am 21 years old."` -> reply `"Student."` -> show it keeps context without triggering an off-topic error and adapts to parent/family pathways.
-   - Or open `/demos`, click **Edit Scenario** on **Senior Citizen 70+** or **Daily Wage Worker**, tweak age/state, and launch into `/assistant` to view Financial Warnings, Non-Summing Aid Stacker, Verified Official Contacts, and the **Action Plan** tab (Download / Copy / Print + Supporting Official Sources).
-4. **Demo 3 — Flagship Three-Level Bill Shield + Voice Q&A Handoff (2:10–3:00)**:
-   - Open `/bill-shield` and load Demo Bill #1 (**Surgical ICU & Implant Statement**).
-   - Point out **RED** (Confirmed Calculation Difference with arithmetic proof), **AMBER** (Uncertain Consumables/Duplicate Check to politely ask the desk), and **GREEN** (Consistent Math) badges plus EN/TE 7-part findings and editable clarification letter.
-   - Click **`Ask Voice Assistant About This Bill`**, show the bill context handed straight into `/assistant`, and ask `"What items should I clarify at the billing counter?"` for an instant grounded answer.
+- **0:00–0:25 | Opening & Problem Context (`/`)**
+  - *Navigation*: Open `http://localhost:5173/`, pause on hero (*"Protecting families beyond treatment"*), then scroll smoothly to **"Real Problems. Practical Solutions."**
+  - *Narration*: *"Indian families rarely struggle only with medical care—they lose savings to confusing health cards, unverified exclusions, and rushed hospital bills. JeevanSetu AI is a multilingual Telugu-English healthcare financial and administrative navigator built to give families clear, accountable answers without dark patterns or fake guarantees."*
+
+- **0:25–1:05 | Demo 1: Goal-First Health Card Intelligence (`/assistant`)**
+  - *Navigation*: Click **Try Voice Assistant** (`/assistant`), submit `"I have a health card"`, wait for card chips without any age/ration questionnaire, click **`ABHA Health ID`**.
+  - *Narration*: *"Suppose someone walks in saying 'I have a health card.' Instead of forcing them through an unrelated age and ration questionnaire, JeevanSetu immediately asks which logo is on the card—while reminding them never to share Aadhaar or ABHA digits. Choosing ABHA clarifies a critical misconception right away: ABHA is a digital health records ID, NOT cashless hospitalization insurance, and points straight to 14555, 104, and abdm.gov.in."*
+
+- **1:05–1:50 | Demo 2: Interactive Demo Centre & Action Plan (`/demos` → `/assistant`)**
+  - *Navigation*: Open `/demos`, click **Edit Scenario** on **Senior Citizen (70+ Years)** or **College Student**, tweak age/district, click **Run Edited Scenario**, switch to **Action Plan Summary**, click **Copy Action Plan**.
+  - *Narration*: *"Across 18 realistic citizen journeys and 10 health card guides in our Demo Centre, families can adapt any profile live. JeevanSetu tracks conversation context across Telugu, English, and mixed speech, enforces non-summing coordination rules like CGHS versus 70+ Vaya Vandana, and generates a downloadable, printable, one-click copyable Action Plan with verified government sources."*
+
+- **1:50–2:50 | Demo 3: Flagship Three-Level Bill Shield & Voice Q&A Handoff (`/bill-shield` → `/assistant`)**
+  - *Navigation*: Open `/bill-shield`, view **1. Surgical ICU & Implant Statement**, point to **RED**, **AMBER**, and **GREEN** badges plus bilingual 7-part findings, then click **Ask Voice Assistant About This Bill**.
+  - *Narration*: *"Finally, our flagship Three-Level Bill Shield separates mathematical facts from honest questions. RED flags provable arithmetic differences—like quantity times unit price or missing discounts. AMBER highlights estimate-to-final-bill jumps over 15%, possible same-day duplicates, and unitemized consumables to clarify politely—never exaggerating uncertainty as fraud. And with one click on 'Ask Voice Assistant About This Bill', the analyzed bill transfers into the navigator so families know the exact rupee difference and billing desk question to ask next."*
