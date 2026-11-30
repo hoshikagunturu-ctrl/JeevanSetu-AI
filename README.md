@@ -48,7 +48,16 @@
 - **Node.js 18+** (tested on Node 20+)
 - **No API keys or `.env` files are required** to run and evaluate the platform.
 
-### Option A: Zero-Key Startup (Works Out of the Box)
+### Option A: Docker Compose Startup (Port 3000, Zero-Key — Recommended for Evaluators)
+No `.env` file or API keys are required:
+```bash
+git clone https://github.com/hoshikagunturu-ctrl/JeevanSetu-AI.git
+cd JeevanSetu-AI
+docker compose up --build
+```
+Open **`http://localhost:3000`** once both containers are healthy (`frontend` Nginx serves the React app and proxies `/api/*` to `backend:8787`). Optional voice credentials can be passed without editing tracked files (`SARVAM_API_KEY=... docker compose up --build`).
+
+### Option B: Local Zero-Key Startup (Without Docker)
 ```bash
 # 1. Install dependencies
 npm install
@@ -64,7 +73,7 @@ Without `.env` credentials:
 - Homepage (`/`), Text Assistant (`/assistant`), RAG & deterministic eligibility engine, Health Card Intelligence, Financial Aid Discovery (`/financial-aid`), Three-Level Bill Shield (`/bill-shield`), Interactive Demo Centre (`/demos`), Hospital Navigator, and Personalized Action Plan work completely.
 - Live Sarvam STT microphone & TTS audio playback are gracefully disabled (never simulated or faked).
 
-### Option B: Enable Optional Live Sarvam Voice (STT & TTS)
+### Option C: Enable Optional Live Sarvam Voice (STT & TTS)
 Copy `server/.env.example` to `server/.env` (excluded from Git via `.gitignore`):
 ```bash
 cp server/.env.example server/.env
@@ -85,7 +94,7 @@ ALLOWED_ORIGIN=http://localhost:5173
 ```
 > **Security Rule:** Never prefix secret keys with `VITE_` or place API secrets in `src/`. All Sarvam API calls run strictly on the backend server, and Gemini remains inactive.
 
-Then start both servers with `npm run server` and `npm run dev` (same as Option A) and open `http://localhost:5173/`.
+Then start both servers with `npm run server` and `npm run dev` (same as Option B) and open `http://localhost:5173/`.
 
 ### Deployment Notes (Vercel Full-Stack & Hackathon Hosting)
 - **Vercel Serverless Architecture (`vercel.json` + `api/index.mjs`)**: All `/api/*` endpoints run as a unified Vercel Serverless Function (`api/index.mjs` -> `server/app.mjs`) with `server/knowledge/**` bundled automatically and SPA client routes rewritten to `/index.html`.
