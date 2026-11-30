@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "2026.11.1",
+  "lastReviewed": "2026-11-27",
+  "concepts": [
+    {
+      "id": "bima-comparison",
+      "title": "Health Insurance vs Life Insurance vs Accident Insurance (Bima Clarification)",
+      "teluguTitle": "ఆరోగ్య బీమా vs జీవిత బీమా vs ప్రమాద బీమా తేడా",
+      "keywords": ["bima", "beema", "బీమా", "life insurance", "jeevan bima", "accident", "term", "pmjjby", "pmsby", "lic", "hospitalization"],
+      "summary": "In India, 'Bima' can mean health insurance, life insurance, or personal accident insurance. Only health insurance (or a government health assurance scheme) pays regular hospital illness bills.",
+      "teluguSummary": "భారతదేశంలో 'బీమా' అంటే ఆరోగ్య బీమా, జీవిత బీమా లేదా ప్రమాద బీమా కావచ్చు. అనారోగ్యంతో ఆసుపత్రిలో చేరిన ఖర్చులను కేవలం ఆరోగ్య బీమా లేదా ప్రభుత్వ ఆరోగ్య పథకం మాత్రమే భరిస్తుంది.",
+      "points": [
+        "Health Insurance (ఆరోగ్య బీమా): Pays inpatient hospitalization, surgery, ICU, and covered diagnostics (e.g., AB PM-JAY, Dr. NTR Vaidya Seva, retail/employer mediclaim).",
+        "Life Insurance (జీవిత బీమా — e.g., LIC, PMJJBY ₹2 lakh): Pays a lump sum to the nominee after the insured person passes away; it does NOT pay routine hospital bills.",
+        "Accident Insurance (ప్రమాద బీమా — e.g., PMSBY ₹2 lakh): Covers accidental death or permanent disability from an accident; it does NOT cover illness hospitalization like heart disease, diabetes, or infections."
+      ],
+      "officialSource": "https://irdai.gov.in/"
+    },
+    {
+      "id": "policy-types",
+      "title": "Government, Employer, Retail Individual, Family Floater & Senior Citizen Health Insurance",
+      "teluguTitle": "ప్రభుత్వ, కంపెనీ, వ్యక్తిగత, ఫ్యామిలీ ఫ్లోటర్ & వృద్ధుల ఆరోగ్య బీమా",
+      "keywords": ["family floater", "individual", "employer", "corporate", "group", "private", "senior citizen", "govt", "dependant", "dependent"],
+      "summary": "Understanding who is covered and how sum insured is shared across different health insurance categories.",
+      "teluguSummary": "ఏ పాలసీలో ఎవరు కవర్ అవుతారు మరియు బీమా మొత్తం ఎలా వర్తిస్తుందో వివరణ.",
+      "points": [
+        "Government Health Assurance (PM-JAY, NTR Vaidya Seva, EHS, CGHS, ESIC, ECHS): State or employer-backed schemes with specific eligibility criteria.",
+        "Employer / Group Health Insurance: Provided by a company to its employee (and often spouse, children, and sometimes parents subject to employer policy schedule); coverage usually ends when employment ends unless ported.",
+        "Family Floater Policy: One shared sum insured covers the entire insured family (e.g., ₹5 lakh shared among self, spouse, and dependent children).",
+        "Individual Health Policy: Each insured person has their own dedicated sum insured.",
+        "Senior Citizen Health Insurance (IRDAI 2024 Reform): IRDAI removed the rigid 65-year maximum entry age cap, mandating insurers offer products across all age groups with lifelong renewability (co-payment or specific waiting periods may still apply by product)."
+      ],
+      "officialSource": "https://irdai.gov.in/"
+    },
+    {
+      "id": "cashless-vs-reimbursement",
+      "title": "Cashless Hospitalization, Network Hospitals & Pre-Authorisation vs Reimbursement",
+      "teluguTitle": "క్యాష్‌లెస్ చికిత్స, నెట్‌వర్క్ ఆసుపత్రులు, ప్రీ-ఆథరైజేషన్ & రీయింబర్స్‌మెంట్",
+      "keywords": ["cashless", "reimbursement", "network hospital", "pre-auth", "pre-authorisation", "preauth", "tpa", "claim"],
+      "summary": "How hospital bills are settled either directly with the insurer/scheme or repaid later to the family.",
+      "teluguSummary": "నెట్‌వర్క్ ఆసుపత్రిలో క్యాష్‌లెస్ విధానం మరియు బిల్లు చెల్లించిన తర్వాత రీయింబర్స్‌మెంట్ విధానం.",
+      "points": [
+        "Network Hospital: A hospital empaneled with your insurer/TPA or government trust (like Aarogya Mitra / Ayushman Mitra desk) that agrees to pre-negotiated package rates and cashless billing.",
+        "Pre-Authorisation (ప్రీ-ఆథరైజేషన్): Before planned admission (or within 24 hours of emergency admission), the hospital sends your policy/card ID and medical estimate to the TPA/insurer/trust for cashless approval.",
+        "Cashless Hospitalization: Approved covered amounts are settled directly between the insurer/scheme and the network hospital; the family only pays non-medical consumables, co-pay, or deductible if applicable.",
+        "Reimbursement: At non-network hospitals (or if cashless is declined/unavailable), the family pays upfront and submits original itemized bills, payment receipts, and discharge summary to claim eligible amounts later."
+      ],
+      "officialSource": "https://irdai.gov.in/"
+    },
+    {
+      "id": "waiting-periods-ped-moratorium",
+      "title": "Waiting Periods, Pre-Existing Diseases (PED) & IRDAI 60-Month Moratorium",
+      "teluguTitle": "వెయిటింగ్ పీరియడ్, ముందుగా ఉన్న వ్యాధులు (PED) & 60 నెలల మోరటోరియం",
+      "keywords": ["waiting period", "pre-existing", "ped", "moratorium", "36 months", "60 months", "exclusion", "rejected", "rejection", "co-payment", "copay", "deductible"],
+      "summary": "Key IRDAI rules explaining waiting periods, co-payments, deductibles, and why private claims get reduced or rejected.",
+      "teluguSummary": "వెయిటింగ్ పీరియడ్, కో-పేమెంట్, డిడక్టబుల్ మరియు క్లెయిమ్ తిరస్కరణకు గల కారణాలు.",
+      "points": [
+        "Initial Waiting Period: Private retail policies typically have a 30-day initial waiting period for non-accidental illnesses.",
+        "Pre-Existing Disease (PED) Waiting Period: Under IRDAI regulations, the maximum PED waiting period is capped at 36 months (3 years) of continuous coverage (government schemes like PM-JAY Vay Vandana cover PEDs from day one).",
+        "Moratorium Period (IRDAI): After 60 continuous months (5 years) of coverage, an insurer cannot contest/reject a claim for non-disclosure or misrepresentation except in established fraud.",
+        "Co-payment & Deductible: Co-payment is a fixed percentage (e.g., 10%–20% common in senior policies) the patient shares; a deductible is a fixed initial amount paid by the patient before the policy pays.",
+        "Claim Rejection & Next Steps: If rejected, request the written rejection reason citing the exact clause, ask the treating doctor for supporting clarification letters if medical necessity was questioned, file a grievance with the insurer's GRO, and escalate via IRDAI Bima Bharosa or the Insurance Ombudsman if unresolved."
+      ],
+      "officialSource": "https://irdai.gov.in/"
+    }
+  ]
+}

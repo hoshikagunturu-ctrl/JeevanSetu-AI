@@ -16,6 +16,9 @@ const FinancialAidPage = lazy(() =>
 const BillShieldPage = lazy(() =>
   import('./pages/BillShieldPage').then((m) => ({ default: m.BillShieldPage }))
 );
+const DemosPage = lazy(() =>
+  import('./pages/DemosPage').then((m) => ({ default: m.DemosPage }))
+);
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -54,6 +57,7 @@ function AnimatedRoutes() {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<HomePage />} />
           <Route path="/assistant" element={<AssistantPage />} />
+          <Route path="/demos" element={<DemosPage />} />
           <Route path="/financial-aid" element={<FinancialAidPage />} />
           <Route path="/bill-shield" element={<BillShieldPage />} />
           <Route path="*" element={<HomePage />} />

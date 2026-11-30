@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "2026.11.2",
+  "lastVerifiedDate": "2026-11-28",
+  "hospitals": [
+    {
+      "id": "aiims-mangalagiri",
+      "name": "AIIMS Mangalagiri (All India Institute of Medical Sciences)",
+      "district": "Guntur",
+      "city": "Mangalagiri",
+      "state": "Andhra Pradesh",
+      "type": "Central Government Tertiary Institute",
+      "address": "AIIMS Mangalagiri Campus, Mangalagiri, Guntur District, Andhra Pradesh – 522503",
+      "phone": "08645-280021",
+      "website": "https://www.aiimsmangalagiri.edu.in",
+      "directionsUrl": "https://www.google.com/maps/search/AIIMS+Mangalagiri+Andhra+Pradesh",
+      "schemeSupportNotes": "Central government tertiary institute; check Ayushman Mitra / Medical Social Welfare counter for PM-JAY, RAN, HMDG, and CGHS referral rules.",
+      "empanelmentVerificationUrl": "https://hospitals.pmjay.gov.in/"
+    },
+    {
+      "id": "svims-tirupati",
+      "name": "SVIMS (Sri Venkateswara Institute of Medical Sciences)",
+      "district": "Tirupati",
+      "city": "Tirupati",
+      "state": "Andhra Pradesh",
+      "type": "State Super-Specialty University Hospital",
+      "address": "Alipiri Road, Tirupati, Tirupati District, Andhra Pradesh – 517507",
+      "phone": "0877-2287777",
+      "website": "https://hmfw.ap.gov.in/",
+      "directionsUrl": "https://www.google.com/maps/search/SVIMS+Alipiri+Road+Tirupati",
+      "schemeSupportNotes": "Major AP super-specialty institution; verify Aarogya Mitra, EHS, APIMA institutional package, and PM-JAY counters at admission.",
+      "empanelmentVerificationUrl": "https://drntrvaidyaseva.ap.gov.in/"
+    },
+    {
+      "id": "kgh-visakhapatnam",
+      "name": "King George Hospital (KGH), Visakhapatnam",
+      "district": "Visakhapatnam",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "type": "State Government General & Teaching Hospital",
+      "address": "Opposite District Collector Office, Maharanipeta, Visakhapatnam, Andhra Pradesh – 530002",
+      "website": "https://hmfw.ap.gov.in/",
+      "directionsUrl": "https://www.google.com/maps/search/King+George+Hospital+Maharanipeta+Visakhapatnam",
+      "schemeSupportNotes": "Government teaching hospital (Andhra Medical College); houses Aarogya Mitra / Ayushman Mitra and Medical Superintendent desks for RAN/HMDG/NTR Vaidya Seva.",
+      "empanelmentVerificationUrl": "https://drntrvaidyaseva.ap.gov.in/"
+    },
+    {
+      "id": "ggh-guntur",
+      "name": "Government General Hospital (GGH), Guntur",
+      "district": "Guntur",
+      "city": "Guntur",
+      "state": "Andhra Pradesh",
+      "type": "State Government General & Teaching Hospital",
+      "address": "Government General Hospital, Kothapeta, Guntur, Andhra Pradesh – 522001",
+      "phone": "9849903089",
+      "website": "https://hmfw.ap.gov.in/",
+      "directionsUrl": "https://www.google.com/maps/search/Government+General+Hospital+Kothapeta+Guntur",
+      "schemeSupportNotes": "Government general hospital (Guntur Medical College); contact hospital Aarogya Mitra / Superintendent office for cashless scheme & estimate support.",
+      "empanelmentVerificationUrl": "https://drntrvaidyaseva.ap.gov.in/"
+    },
+    {
+      "id": "ggh-vijayawada",
+      "name": "Government General Hospital (GGH), Vijayawada",
+      "district": "NTR (Vijayawada)",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "type": "State Government General & Teaching Hospital",
+      "address": "NH 16 Service Road, Beside Dr. YSR University of Health Sciences, Gunadala, Vijayawada, Andhra Pradesh – 520008",
+      "phone": "9849903131",
+      "website": "https://hmfw.ap.gov.in/",
+      "directionsUrl": "https://www.google.com/maps/search/New+Government+General+Hospital+Gunadala+Vijayawada",
+      "schemeSupportNotes": "Government teaching hospital (Siddhartha Medical College); verify Aarogya Mitra / Ayushman Mitra desk on-site.",
+      "empanelmentVerificationUrl": "https://drntrvaidyaseva.ap.gov.in/"
+    },
+    {
+      "id": "ggh-kurnool",
+      "name": "Government General Hospital (GGH), Kurnool",
+      "district": "Kurnool",
+      "city": "Kurnool",
+      "state": "Andhra Pradesh",
+      "type": "State Government General & Teaching Hospital",
+      "address": "Budhawarapet, Kurnool, Andhra Pradesh – 518002",
+      "phone": "08518-255158",
+      "website": "https://hmfw.ap.gov.in/",
+      "directionsUrl": "https://www.google.com/maps/search/Government+General+Hospital+Budhawarapet+Kurnool",
+      "schemeSupportNotes": "Government teaching hospital (Kurnool Medical College); verify active specialty packages at the hospital Aarogya Mitra desk.",
+      "empanelmentVerificationUrl": "https://drntrvaidyaseva.ap.gov.in/"
+    }
+  ]
+}

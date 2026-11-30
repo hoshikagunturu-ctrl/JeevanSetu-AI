@@ -1,47 +1,147 @@
-# JeevanSetu AI — Phase 1
+# JeevanSetu AI — Multilingual Healthcare Financial & Administrative Navigator
 
 > **Protecting families beyond treatment.**
 
-JeevanSetu AI is a multilingual, voice-first healthcare financial and administrative assistance platform designed for Indian families. Phase 1 establishes the editorial visual identity, gradient design system, responsive architecture, and clearly labelled interactive demonstrations across four frontend routes, alongside a lightweight Node.js backend scaffold for future API integrations.
+**JeevanSetu AI** is a voice-first, bilingual (Telugu & English) healthcare financial and administrative assistance platform built for Indian families. It transforms fragmented healthcare schemes, insurance terminology, hospital empanelment checks, and confusing itemized hospital bills into clear, accountable, actionable guidance grounded in verified Indian and Andhra Pradesh public-health rules.
 
-## Features in Phase 1 (Interactive Demonstration Mode)
+---
 
-1. **Homepage (`/`)**:
-   - Editorial hero with animated Sunset Intelligence mesh gradients, Indian-inspired geometric patterns, interactive microphone orb, and smoothly transitioning EN / తెలుగు / हिन्दी greetings.
-   - Interactive Voice Demonstration simulating all 6 voice states (`Ready to listen`, `Listening`, `Understanding your situation`, `Processing`, `Speaking`, `Conversation completed`) with a simulated Telugu conversation.
-   - Asymmetric Bento Feature Showcase for Voice Assistant, Financial Aid Discovery, and Bill Shield.
-   - Three-step *How It Works* journey, *Our Mission* editorial section, and *Privacy & Trust* boundaries.
-2. **Voice Playground (`/assistant`)**:
-   - Voice-first microphone orb, Telugu/English language selector, waveform animation, transcript, suggested family prompts, playback/stop/reset controls, and text input fallback.
-3. **Financial Aid Discovery (`/financial-aid`)**:
-   - Accessible 5-step household & hospital context questionnaire with progress bar, illustrative sample scheme cards, and an interactive document preparation checklist.
-4. **Bill Shield (`/bill-shield`)**:
-   - Local-only drag-and-drop preview zone, synthetic hospital statements, itemized expense table, animated counters, clarification cards, and plain-language EN / తెలుగు / हिन्दी summary switcher.
+## Key Capabilities (End-to-End Platform)
 
-## Tech Stack
+1. **Goal-First Intelligent Voice & Chat Navigator (`/assistant`)**
+   - Bilingual **Sarvam AI Voice Pipeline**: live microphone recording (16kHz mono PCM WAV with 28-second auto-stop guard), Speech-to-Text (`saaras:v4`, `codemix` mode for Telugu, English, and mixed Telugu-English), transcript confirmation/editing before submission, and natural Text-to-Speech (`bulbul:v3`, voices `priya` / `simran`) with `1.0×` / `0.85×` playback speed.
+   - **Contextual & Goal-First Intelligence**: remembers conversation history, `pendingQuestion` state, active goal, and speaker vs. patient age across all life stages (newborn days, infants, children, students, working adults, 70+ seniors, centenarians) without forced scripts or premature scheme dumping.
+   - **Health Card Intelligence (In-Chat & Interactive)**: recognizes `"I have a health card"` / `"నా దగ్గర హెల్త్ కార్డు ఉంది"` immediately, asks which card/issuing body appears on the card via selectable chips (`PM-JAY`, `Dr. NTR Vaidya Seva`, `AP EHS`, `CGHS`, `ESIC`, `ECHS`, `ABHA Health ID`, `Private Health Insurance`, `Employer Group Cover`, `Not Sure / Check Card`) without asking irrelevant age/ration questions first, and explicitly distinguishes **ABHA Digital Health IDs** from cashless treatment insurance.
 
-- **Frontend**: React 18, Vite, TypeScript, Tailwind CSS, Framer Motion, Lucide React, React Router
-- **Backend Scaffold**: Lightweight Node.js HTTP server (`server/index.mjs`) with `.env.example` prepared for Phases 2–5
+2. **Flagship Three-Level Bill Shield (`/bill-shield`)**
+   - Analyses itemized hospital statements from manual/editable table rows, `.txt`/`.csv` uploads, or **12 synthetic realistic hospital bills**.
+   - Classifies every line item and finding transparently:
+     - **RED — Confirmed Calculation Difference**: provable arithmetic errors (`qty × unitPrice != billed`, GST/discount mismatches, estimate-vs-billed jumps >15%).
+     - **AMBER — To Clarify (Uncertain)**: possible duplicate entries on the same date, ambiguous consumables, unitemized lump-sum charges, or policy/consumable exclusion checks—never overstated as fraud.
+     - **GREEN — Mathematically Consistent (Verified Math)**: arithmetic checks out (explicitly noting that math consistency does not replace insurer/clinical necessity review).
+   - Every RED/AMBER finding renders a **7-part bilingual explanation** (what was detected EN/TE, why it needs attention EN/TE, arithmetic/formula proof, what is still missing/uncertain, and polite hospital billing desk wording EN/TE).
+   - Supports editable formal billing clarification letters, Download/Print/Copy audit reports, and **one-click Voice Assistant Bill Q&A handoff** (`Ask Voice Assistant About This Bill`).
 
-## Local Setup
+3. **Interactive Demo Centre (`/demos` + Homepage `"Real Problems. Practical Solutions."`)**
+   - **18 realistic citizen journeys** across ages and professions (software engineer, newborn child, college student, 70+ senior citizen, farmer, AP state employee, Central CGHS employee, daily-wage worker, private corporate employee, uninsured emergency, rejected claim appeal, overlapping benefits, etc.) plus **10 Health Card Intelligence guides**.
+   - Supports **Start Demo**, **Continue with Voice**, **Edit Scenario** (dynamically recalculates scheme eligibility in real time), **Restart Demo**, and **Start My Own Assessment**.
 
+4. **Financial Aid Discovery & Verified Navigator Tools (`/financial-aid` & `/assistant` tabs)**
+   - Dynamic filterable scheme browser, Financial Risk Warnings, Non-Summing Financial Aid Stacker (`CGHS/ECHS vs. 70+ Vaya Vandana` single-scheme choice warning), Verified Official Contacts (`104`, `14555`, `155255`, `108`, `1800-11-2526`, etc.), Hospital Navigation (`officialContacts.json` & `hospitals.json`), Claim Rejection Appeal Drafter, Discharge & Ask-the-Doctor Checklists, and the **Personalized Healthcare Action Plan** (Download, **Copy**, Print + Supporting Official Sources).
+
+---
+
+## Architecture & Reasoning Transparency
+
+- **Frontend (`src/`)**: React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, React Router, Lucide React.
+- **Backend (`server/`)**: Node.js HTTP server (`server/index.mjs`) with CORS headers, in-memory rate limiting, audio validation (`audioValidation.mjs`), and structured error serialization.
+- **Knowledge Base & Retrieval (`server/knowledge/`, `server/services/ragRetriever.mjs`)**:
+  - **13 curated scheme records** (`schemes.json`, schema version `2026.11.1`, last reviewed `2026-11-27`), **4 insurance concept guides** (`insuranceConcepts.json`), **9 official contacts** (`officialContacts.json`), and **6 AP/Central tertiary hospitals** (`hospitals.json`).
+  - Uses **retrieval-augmented rule-based reasoning** (`verified-rag-and-rules`): multilingual synonym expansion (English, Telugu script, and Romanized Telugu), TF-IDF-style indexed document retrieval (`rag_index.json`, 17 documents), deterministic eligibility rules (`eligibilityEngine.mjs`), financial risk warnings, and output safety validation (`safetyValidator.mjs`).
+  - **Gemini Provider Governance**: Gemini remains **inactive** (`ENABLE_GEMINI_PROVIDER=false`, `GEMINI_AGE_ELIGIBILITY_CONFIRMED=false`) until age and provider terms eligibility are confirmed.
+
+---
+
+## Zero-Key Quick Start & Optional Voice Setup
+
+### Prerequisites
+- **Node.js 18+** (tested on Node 20+)
+- **No API keys or `.env` files are required** to run and evaluate the platform.
+
+### Option A: Zero-Key Startup (Works Out of the Box)
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Start the Vite development server
-npm run dev
-
-# 3. (Optional) Start the Phase 1 lightweight Node.js API scaffold on port 8787
+# 2. Start Backend API (http://127.0.0.1:8787)
 npm run server
 
-# 4. Build for production & typecheck
+# 3. In a second terminal, start Frontend Vite App (http://localhost:5173)
+npm run dev
+```
+Without `.env` credentials:
+- `/api/health` reports `mode: "key-required"` (`sarvamVoice: false`, `geminiReasoning: false`).
+- Homepage (`/`), Text Assistant (`/assistant`), RAG & deterministic eligibility engine, Health Card Intelligence, Financial Aid Discovery (`/financial-aid`), Three-Level Bill Shield (`/bill-shield`), Interactive Demo Centre (`/demos`), Hospital Navigator, and Personalized Action Plan work completely.
+- Live Sarvam STT microphone & TTS audio playback are gracefully disabled (never simulated or faked).
+
+### Option B: Enable Optional Live Sarvam Voice (STT & TTS)
+Copy `server/.env.example` to `server/.env` (excluded from Git via `.gitignore`):
+```bash
+cp server/.env.example server/.env
+```
+Add your Sarvam AI key in `server/.env`:
+```env
+PORT=8787
+HOST=127.0.0.1
+SARVAM_API_KEY=your_sarvam_api_key_here
+SARVAM_STT_MODEL=saaras:v4
+SARVAM_STT_MODE=codemix
+SARVAM_TTS_MODEL=bulbul:v3
+SARVAM_TTS_SPEAKER_TE=priya
+SARVAM_TTS_SPEAKER_EN=simran
+ENABLE_GEMINI_PROVIDER=false
+GEMINI_AGE_ELIGIBILITY_CONFIRMED=false
+ALLOWED_ORIGIN=http://localhost:5173
+```
+> **Security Rule:** Never prefix secret keys with `VITE_` or place API secrets in `src/`. All Sarvam API calls run strictly on the backend server, and Gemini remains inactive.
+
+Then start both servers with `npm run server` and `npm run dev` (same as Option A) and open `http://localhost:5173/`.
+
+### Deployment Notes (Production / Hackathon Hosting)
+- **HTTPS Microphone Requirement**: Browsers block `navigator.mediaDevices.getUserMedia()` on non-HTTPS remote origins (`http://localhost` works locally, but public deployments must serve the frontend over **HTTPS**).
+- **Backend Hosting (Render / Railway / VPS)**: Set `HOST=0.0.0.0`, `NODE_ENV=production`, `ALLOWED_ORIGIN=https://your-frontend-domain.com`, and configure `SARVAM_API_KEY` as a private environment secret.
+- **Frontend Hosting (Vercel / Netlify / Nginx)**: Run `npm run build` to output `dist/` and proxy `/api/*` requests to your Node backend URL so browser calls remain same-origin without exposing keys.
+
+---
+
+## Privacy & Safety Safeguards
+
+- **No Sensitive ID Collection**: Detects Aadhaar-like (12-digit) and ABHA-like (14-digit) patterns and immediately warns users not to enter Aadhaar, ABHA, OTPs, or bank account numbers; numbers are redacted before processing (`safetyValidator.mjs`).
+- **No Unverified Claims or Medical Diagnoses**: Forbidden patterns block eligibility guarantees (`"guaranteed approval"`) and medical/dosage advice; emergency symptoms (`chest pain`, `severe bleeding`, etc.) trigger immediate `108 / 112` triage before paperwork.
+- **Official Source Allowlisting**: Every scheme/concept source URL is checked against the verified knowledge allowlist before leaving the backend.
+- **Synthetic Demo Data**: All 12 Bill Shield bills (`src/data/billShieldMock.ts`) and 18 Demo Centre scenarios (`src/data/demosCatalog.ts`) are 100% synthetic educational fixtures with fictional names.
+
+---
+
+## Automated Verification & Evaluation Commands
+
+```bash
+# 1. Production TypeScript check & Vite bundle
 npm run build
+
+# 2. Knowledge base schema & official URL validation
+npm run knowledge:validate
+
+# 3. Automated unit & API integration tests (30 tests across 5 suites)
+npm test
+
+# 4. Multilingual 600-scenario evaluation + universal persona evaluation
+npm run eval
+node server/eval/runUniversalEvaluation.mjs
 ```
 
-## Boundaries & Privacy
+---
 
-- Phase 1 uses **fictional patient details and synthetic hospital bills only**.
-- No Aadhaar numbers, ABHA IDs, or confidential medical records are requested.
-- JeevanSetu AI provides financial and administrative guidance only; it does not diagnose medical conditions, guarantee scheme eligibility, or guarantee financial savings.
-- No API keys are stored or exposed in frontend code. Live Sarvam AI (Phase 2), Scheme Discovery (Phase 4), and Document Analysis (Phase 5) integrations will run securely via server-side environment variables.
+## Known Limitations & Roadmap
+
+- **Bill Shield File Parsing Scope**: Supports manual itemized entry, editable rows, clean `.txt`/`.csv` tabular extracts, and 12 built-in demo invoices. Scanned PDFs and camera receipt OCR are **not** performed client-side or server-side—users with PDFs/images are transparently guided to enter key lines or paste extracted text.
+- **Voice Turn Length & Accents**: Sarvam synchronous `/speech-to-text` supports up to 30 seconds per turn (recorder auto-stops at 28s). Heavy regional accents or hospital background noise can reduce recognition accuracy—always review/edit the confirmation transcript before sending.
+- **Preliminary Eligibility Only**: Final scheme eligibility, active rice-card/employee mapping, and hospital empanelment must be confirmed at the hospital Aarogya Mitra / Ayushman Mitra / TPA desk or official portals (`104`, `14555`, `155255`).
+- **Roadmap**: Optional age/terms-verified Gemini natural-language synthesis layer on top of the verified RAG store, verified receipt OCR worker, and expanded regional language packs beyond Telugu and English.
+
+---
+
+## 3-Minute Hackathon Demonstration Script
+
+1. **Opening (0:00–0:30)**: Open `http://localhost:5173/`. Highlight the Sarvam-inspired editorial layout, mission (*"Protecting families beyond treatment"*), and scroll briefly to **"Real Problems. Practical Solutions."** showing real Indian citizen healthcare journeys.
+2. **Demo 1 — Goal-First Health Card Intelligence & ABHA Clarification (0:30–1:15)**:
+   - Open `/assistant` (or `/demos` -> Health Card tab). Type or speak `"I have a health card"`.
+   - Show that JeevanSetu **does not** dump an age/ration questionnaire—it immediately asks which card is printed and offers selectable card chips (`PM-JAY`, `Dr. NTR Vaidya Seva`, `AP EHS`, `ABHA`, etc.) with an explicit Aadhaar/ABHA privacy reminder.
+   - Click **`ABHA Health ID`**. Show the immediate clear distinction: ABHA is a digital health ID—**not** cashless hospitalization insurance—alongside official portals (`abdm.gov.in`, `14555`, `104`).
+3. **Demo 2 — Adaptive Multi-Turn Navigation Across Ages & Telugu (1:15–2:10)**:
+   - Click **New Session** (or reset) -> type `"I am 21 years old."` -> reply `"Student."` -> show it keeps context without triggering an off-topic error and adapts to parent/family pathways.
+   - Or open `/demos`, click **Edit Scenario** on **Senior Citizen 70+** or **Daily Wage Worker**, tweak age/state, and launch into `/assistant` to view Financial Warnings, Non-Summing Aid Stacker, Verified Official Contacts, and the **Action Plan** tab (Download / Copy / Print + Supporting Official Sources).
+4. **Demo 3 — Flagship Three-Level Bill Shield + Voice Q&A Handoff (2:10–3:00)**:
+   - Open `/bill-shield` and load Demo Bill #1 (**Surgical ICU & Implant Statement**).
+   - Point out **RED** (Confirmed Calculation Difference with arithmetic proof), **AMBER** (Uncertain Consumables/Duplicate Check to politely ask the desk), and **GREEN** (Consistent Math) badges plus EN/TE 7-part findings and editable clarification letter.
+   - Click **`Ask Voice Assistant About This Bill`**, show the bill context handed straight into `/assistant`, and ask `"What items should I clarify at the billing counter?"` for an instant grounded answer.

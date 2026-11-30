@@ -127,6 +127,22 @@ export function Navbar() {
 
           {/* Quick Page Links */}
           <Link
+            to="/demos"
+            className={`group relative min-h-[44px] inline-flex items-center px-3 py-2 text-sm font-medium transition-colors ${
+              location.pathname === '/demos'
+                ? 'text-indigoDeep font-semibold'
+                : 'text-charcoal/70 hover:text-charcoal'
+            }`}
+          >
+            Demos
+            <span
+              aria-hidden="true"
+              className={`absolute left-3 right-3 bottom-2 h-[2px] rounded-full bg-gradient-to-r from-indigoDeep to-sunsetOrange transition-transform duration-300 origin-left ${
+                location.pathname === '/demos' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+              }`}
+            />
+          </Link>
+          <Link
             to="/financial-aid"
             className={`group relative min-h-[44px] inline-flex items-center px-3 py-2 text-sm font-medium transition-colors ${
               location.pathname === '/financial-aid'
@@ -268,7 +284,13 @@ export function Navbar() {
                 </button>
               ))}
 
-              <div className="pt-2 border-t border-charcoal/10 grid grid-cols-2 gap-2">
+              <div className="pt-2 border-t border-charcoal/10 grid grid-cols-3 gap-2">
+                <Link
+                  to="/demos"
+                  className="min-h-[44px] flex items-center justify-center rounded-2xl border border-indigoDeep/20 bg-white px-3 py-2.5 text-sm font-semibold text-indigoDeep"
+                >
+                  Demos
+                </Link>
                 <Link
                   to="/financial-aid"
                   className="min-h-[44px] flex items-center justify-center rounded-2xl border border-sunsetOrange/30 bg-peach/20 px-3 py-2.5 text-sm font-semibold text-charcoal"

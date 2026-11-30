@@ -8,7 +8,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "server": "node server/index.mjs"
+    "server": "node server/index.mjs",
+    "test": "node --test server/tests/voicePhase2.test.mjs server/tests/phase3RagEligibility.test.mjs server/tests/universalNavigator.test.mjs server/tests/contextualFollowUp.test.mjs server/tests/demosAndBillShield.test.mjs",
+    "eval": "node server/eval/runEvaluation.mjs",
+    "knowledge:validate": "node server/scripts/knowledgeManager.mjs validate",
+    "knowledge:index": "node server/scripts/knowledgeManager.mjs rebuild-index"
   },
   "dependencies": {
     "framer-motion": "^11.15.0",

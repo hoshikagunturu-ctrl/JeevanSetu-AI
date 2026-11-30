@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "2026.11.2",
+  "lastVerifiedDate": "2026-11-28",
+  "contacts": [
+    {
+      "id": "emergency-108",
+      "category": "Emergency Medical & Ambulance",
+      "organization": "AP / National Emergency Response (108 / 112)",
+      "jurisdiction": "India & Andhra Pradesh",
+      "phone": "108",
+      "alternatePhone": "112",
+      "website": "https://hmfw.ap.gov.in/",
+      "purpose": "Immediate emergency ambulance dispatch and urgent hospital transport — prioritize this before any financial check in emergencies.",
+      "hours": "24x7",
+      "directionsUrl": "https://www.google.com/maps/search/nearest+emergency+hospital"
+    },
+    {
+      "id": "ap-ntr-vaidya-seva-104",
+      "category": "State Healthcare Scheme & EHS Helpline",
+      "organization": "Dr. NTR Vaidya Seva Trust & AP Medical Helpline",
+      "jurisdiction": "Andhra Pradesh",
+      "phone": "104",
+      "alternatePhone": "0863-2259861",
+      "website": "https://drntrvaidyaseva.ap.gov.in/",
+      "purpose": "Verify Dr. NTR Vaidya Seva / Aarogyasri card status, AP EHS / WJHS employee health cards, empaneled hospital list, and file cashless treatment grievances.",
+      "hours": "24x7 Medical Helpline",
+      "directionsUrl": "https://www.google.com/maps/search/Dr+NTR+Vaidya+Seva+Trust+Mangalagiri+Andhra+Pradesh"
+    },
+    {
+      "id": "pmjay-14555",
+      "category": "Central Healthcare Scheme Helpline",
+      "organization": "National Health Authority — Ayushman Bharat PM-JAY & Vay Vandana",
+      "jurisdiction": "All India",
+      "phone": "14555",
+      "alternatePhone": "1800-111-565",
+      "website": "https://beneficiary.nha.gov.in/",
+      "supportPortal": "https://support.pmjay.gov.in/",
+      "purpose": "Check PM-JAY & 70+ Ayushman Vay Vandana eligibility, complete e-KYC queries, verify empaneled hospitals, and register PM-JAY grievances.",
+      "hours": "24x7 Toll-Free",
+      "directionsUrl": "https://www.google.com/maps/search/Common+Service+Centre+Ayushman+Bharat"
+    },
+    {
+      "id": "cghs-helpline",
+      "category": "Central Government Employee Health Desk",
+      "organization": "Central Government Health Scheme (CGHS)",
+      "jurisdiction": "All India (CGHS Cities)",
+      "phone": "1800-208-8900",
+      "website": "https://cghs.mohfw.gov.in/",
+      "purpose": "CGHS Wellness Centre support, plastic card / pensioner life-card status, referral rules, and dependent eligibility clarifications.",
+      "hours": "24x7 Toll-Free",
+      "directionsUrl": "https://www.google.com/maps/search/CGHS+Wellness+Centre"
+    },
+    {
+      "id": "echs-helpline",
+      "category": "Ex-Servicemen Health Support",
+      "organization": "Ex-Servicemen Contributory Health Scheme (ECHS)",
+      "jurisdiction": "All India",
+      "phone": "1800-114-115",
+      "website": "https://echs.gov.in/",
+      "purpose": "Armed forces veteran & dependant ECHS smart card support, polyclinic referrals, and emergency empanelment guidance.",
+      "hours": "24x7 Toll-Free",
+      "directionsUrl": "https://www.google.com/maps/search/ECHS+Polyclinic"
+    },
+    {
+      "id": "esic-helpline",
+      "category": "Formal Worker Health & Social Security",
+      "organization": "Employees' State Insurance Corporation (ESIC)",
+      "jurisdiction": "All India (ESI Areas)",
+      "phone": "1800-11-2526",
+      "alternatePhone": "1800-11-3839",
+      "website": "https://esic.gov.in/",
+      "purpose": "ESIC e-Pehchan family declaration, dispensary mapping, tie-up hospital referrals, and worker medical benefit queries.",
+      "hours": "24x7 Helpdesk",
+      "directionsUrl": "https://www.google.com/maps/search/ESIC+Hospital+or+Dispensary"
+    },
+    {
+      "id": "irdai-bima-bharosa",
+      "category": "Official Insurance Grievance & Ombudsman",
+      "organization": "IRDAI Bima Bharosa Grievance Cell",
+      "jurisdiction": "All India",
+      "phone": "155255",
+      "alternatePhone": "1800-4254-732",
+      "email": "complaints@irdai.gov.in",
+      "website": "https://bimabharosa.irdai.gov.in/",
+      "purpose": "Register complaints against health insurers for rejected/delayed claims after contacting the insurer's Grievance Redressal Officer (GRO).",
+      "hours": "Mon–Sat (Official Helpline Hours)",
+      "directionsUrl": "https://www.google.com/maps/search/IRDAI+Head+Office+Hyderabad"
+    },
+    {
+      "id": "ap-cmrf-office",
+      "category": "State Relief Fund Office",
+      "organization": "Andhra Pradesh Chief Minister's Relief Fund (AP CMRF)",
+      "jurisdiction": "Andhra Pradesh",
+      "website": "https://apcmrf.ap.gov.in/",
+      "purpose": "Download Letter of Credit (LOC) and medical reimbursement forms and track distressed medical relief applications.",
+      "hours": "Government Working Hours",
+      "directionsUrl": "https://www.google.com/maps/search/AP+Secretariat+Velagapudi+Amaravati"
+    },
+    {
+      "id": "pmnrf-office",
+      "category": "Central Relief Fund Office",
+      "organization": "Prime Minister's National Relief Fund (PMNRF)",
+      "jurisdiction": "All India",
+      "website": "https://pmnrf.gov.in/",
+      "purpose": "Submit original hospital estimates and income certificates for discretionary medical relief prior to treatment settlement.",
+      "hours": "Government Working Hours",
+      "directionsUrl": "https://www.google.com/maps/search/Prime+Minister+Office+South+Block+New+Delhi"
+    }
+  ]
+}

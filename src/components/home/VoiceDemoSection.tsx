@@ -90,7 +90,7 @@ export function VoiceDemoSection() {
     clearTimers();
     setIsPlayingSeq(false);
     setVoiceState(state);
-    const progressMap: Record<VoiceState, number> = {
+    const progressMap: Partial<Record<VoiceState, number>> = {
       ready: 0,
       listening: 20,
       understanding: 45,
@@ -98,7 +98,7 @@ export function VoiceDemoSection() {
       speaking: 85,
       completed: 100,
     };
-    setPlaybackProgress(progressMap[state]);
+    setPlaybackProgress(progressMap[state] ?? 0);
   }
 
   const messages = DEMO_CONVERSATIONS[selectedLang];

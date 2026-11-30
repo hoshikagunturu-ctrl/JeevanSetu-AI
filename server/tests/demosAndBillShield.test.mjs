@@ -1,0 +1,113 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { analyzeHospitalBill } from '../services/billAnalyzer.mjs';
+import {
+  createInitialSessionState,
+  processConversationTurn,
+} from '../services/conversationEngine.mjs';
+
+test('Three-Level Bill Shield classifies RED math errors, AMBER unclear items, and GREEN clean lines with 7-part explanations', () => {
+  // Combined RED + AMBER + GREEN
+  const res = analyzeHospitalBill({
+    items: [
+      { id: '1', description: 'Specialized Assay Panel', category: 'Diagnostics', quantity: 3, unitPrice: 1500, billedAmount: 7300, date: '12 Oct' },
+      { id: '2', description: 'CBC Test', category: 'Diagnostics', quantity: 1, unitPrice: 600, billedAmount: 600, date: '12 Oct' },
+      { id: '3', description: 'CBC Test', category: 'Diagnostics', quantity: 1, unitPrice: 600, billedAmount: 600, date: '12 Oct' },
+      { id: '4', description: 'OT Consumables Bundle', category: 'Consumables', quantity: 1, unitPrice: 8000, billedAmount: 8000, date: '12 Oct' },
+      { id: '5', description: 'Physician Visit', category: 'Consultation', quantity: 2, unitPrice: 1000, billedAmount: 2000, date: '12 Oct' },
+    ],
+    estimatedAmount: 11000,
+    discounts: 2000,
+    statedDiscountApplied: 0,
+    insuranceDeduction: 5000,
+    expectedInsuranceApproved: 9000,
+    declaredTotal: 15000,
+  });
+
+  assert.equal(res.levelCounts.RED >= 1, true);
+  assert.equal(res.levelCounts.AMBER >= 2, true);
+  assert.equal(res.levelCounts.GREEN >= 1, true);
+
+  // Confirmed RED arithmetic difference excludes uncertain AMBER items
+  // Line 1 diff = 2800; Missing discount = 2000; Final net mismatch = |15000 - (15700 - 2000 - 5000)| = 6300
+  assert.ok(res.confirmedDiscrepancyAmount >= 2800);
+  assert.ok(res.findings.some((f) => f.level === 'RED' && f.confirmed === true));
+  assert.ok(res.findings.some((f) => f.level === 'AMBER' && f.confirmed === false));
+
+  for (const f of res.findings) {
+    assert.ok(f.detectedEn && f.detectedTe);
+    assert.ok(f.whyAttentionEn && f.whyAttentionTe);
+    assert.ok(f.calculationNote);
+    assert.ok(f.missingInfo);
+    assert.ok(f.askHospitalEn && f.askHospitalTe);
+    assert.ok(f.department);
+  }
+
+  assert.ok(res.report.billSummary.includes('₹'));
+  assert.ok(res.report.documentsToRequest.length >= 4);
+  assert.ok(res.report.editableClarificationLetter.includes('Dear Hospital Billing'));
+});
+
+test('Clean Bill Shield invoice returns ALL GREEN and 0 RED/AMBER findings', () => {
+  const clean = analyzeHospitalBill({
+    items: [
+      { id: 'c1', description: 'Twin-Sharing Bed (2 Days)', category: 'Room & ICU', quantity: 2, unitPrice: 2500, billedAmount: 5000 },
+      { id: 'c2', description: 'Attending Physician Rounds', category: 'Consultation', quantity: 2, unitPrice: 1000, billedAmount: 2000 },
+      { id: 'c3', description: 'Minor Endoscopic Procedure', category: 'Procedure', quantity: 1, unitPrice: 15500, billedAmount: 15500 },
+    ],
+    estimatedAmount: 23000,
+    discounts: 1000,
+    insuranceDeduction: 15000,
+    declaredTotal: 6500,
+  });
+
+  assert.equal(clean.levelCounts.RED, 0);
+  assert.equal(clean.levelCounts.AMBER, 0);
+  assert.equal(clean.levelCounts.GREEN, 3);
+  assert.equal(clean.confirmedDiscrepancyAmount, 0);
+  assert.equal(clean.patientPayableAmount, 6500);
+  assert.ok(/does not imply medical necessity/i.test(clean.explanationEn));
+});
+
+test('Voice assistant answers Bill Shield RED/AMBER/difference Q&A using attached activeBillSummary', () => {
+  const analyzed = analyzeHospitalBill({
+    items: [
+      { id: '1', description: 'Assay Panel', category: 'Diagnostics', quantity: 3, unitPrice: 1500, billedAmount: 7300 },
+      { id: '2', description: 'Ward Misc Bundle', category: 'Consumables', quantity: 1, unitPrice: 5000, billedAmount: 5000 },
+    ],
+  });
+
+  const state = createInitialSessionState('en');
+  const q1 = processConversationTurn({
+    userText: 'Why is this item marked red and how much is the confirmed calculation difference?',
+    language: 'en',
+    state,
+    billSummary: analyzed,
+  });
+
+  assert.equal(q1.intent, 'bill_question_qa');
+  assert.ok(q1.replyText.includes('2,800'));
+  assert.ok(/RED/i.test(q1.replyText));
+  assert.ok(/AMBER/i.test(q1.replyText));
+  assert.equal(q1.providerStatus.geminiActive, false);
+});
+
+test('Editing scenario values dynamically updates eligibility outcomes and supports Health Card demos', () => {
+  const demoBase = 'For patient relationship father, age 55 years old, living in Guntur, Andhra Pradesh. Employment/profession: Private employee. Existing insurance/card: No insurance, APL income above 5 lakh.';
+  const demoEditedSenior = 'For patient relationship father, age 74 years old, living in Guntur, Andhra Pradesh. Employment/profession: Retired. Existing insurance/card: No insurance.';
+
+  const r1 = processConversationTurn({ userText: demoBase, state: createInitialSessionState('en') });
+  const r2 = processConversationTurn({ userText: demoEditedSenior, state: createInitialSessionState('en') });
+
+  const vaya1 = r1.assessmentCards.find((c) => c.schemeId === 'ab-pmjay-vaya-vandana');
+  const vaya2 = r2.assessmentCards.find((c) => c.schemeId === 'ab-pmjay-vaya-vandana');
+  assert.ok(!vaya1 || vaya1.outcome.startsWith('Does not'));
+  assert.equal(vaya2?.outcome, 'Potentially eligible');
+
+  // Health card intelligence: ABHA clarification
+  const abhaRes = processConversationTurn({
+    userText: 'My mother is 54 in Guntur with an LIC life policy — will those pay her hospital admission bill?',
+    state: createInitialSessionState('en'),
+  });
+  assert.ok(/do not pay regular illness hospitalization/i.test(abhaRes.replyText) || abhaRes.bimaCards.length > 0);
+});

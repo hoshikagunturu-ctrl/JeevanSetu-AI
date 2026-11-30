@@ -34,33 +34,53 @@ export const VOICE_STATE_META: Record<
 > = {
   ready: {
     label: 'Ready to listen',
-    description: 'Tap Start Simulation or select a voice state to preview the interaction flow.',
+    description: 'Tap the microphone orb to speak in Telugu, English, or mixed speech.',
     badge: 'Standby',
+  },
+  'requesting-permission': {
+    label: 'Requesting microphone permission',
+    description: 'Please allow microphone access in your browser prompt to start recording.',
+    badge: 'Permission',
   },
   listening: {
     label: 'Listening',
-    description: 'Receiving spoken family query in natural regional speech (simulated).',
-    badge: 'Capturing Voice',
+    description: 'Microphone is active. Speak naturally and tap Stop when finished.',
+    badge: 'Live Mic Active',
+  },
+  'processing-audio': {
+    label: 'Processing audio',
+    description: 'Validating audio quality and preparing 16kHz WAV speech data.',
+    badge: 'Validating Audio',
   },
   understanding: {
     label: 'Understanding your situation',
-    description: 'Identifying hospital context, coverage clues, and family administrative needs.',
-    badge: 'Context Mapping',
+    description: 'Transcribing speech with Sarvam Saaras v4 (codemix & Telugu script support).',
+    badge: 'Sarvam STT',
   },
   processing: {
     label: 'Processing',
     description: 'Organizing plain-language guidance and relevant verification steps.',
     badge: 'Preparing Guidance',
   },
+  preparing: {
+    label: 'Preparing response',
+    description: 'Generating guidance and synthesizing spoken response with Sarvam Bulbul.',
+    badge: 'Preparing Voice',
+  },
   speaking: {
     label: 'Speaking',
-    description: 'Delivering calm, step-by-step explanation in the family’s chosen language.',
+    description: 'Playing spoken guidance in your selected language.',
     badge: 'Voice Response',
   },
   completed: {
     label: 'Conversation completed',
-    description: 'Summary ready. Official verification at the hospital helpdesk is recommended.',
+    description: 'Response ready. Tap the microphone orb anytime to continue or replay audio.',
     badge: 'Complete',
+  },
+  error: {
+    label: 'Needs attention',
+    description: 'A recoverable issue occurred. Review the notice below to retry or use text.',
+    badge: 'Error Recovery',
   },
 };
 

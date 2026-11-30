@@ -1,0 +1,729 @@
+{
+  "schemaVersion": "2026.11.1",
+  "lastReviewed": "2026-11-27",
+  "schemes": [
+    {
+      "id": "ab-pmjay-base",
+      "officialName": "Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+      "alternativeNames": ["PMJAY", "PM-JAY", "Ayushman Bharat", "Modicare", "NHA PMJAY"],
+      "teluguName": "ఆయుష్మాన్ భారత్ – ప్రధానమంత్రి జన్ ఆరోగ్య యోజన",
+      "jurisdiction": "central",
+      "states": ["All India"],
+      "operationalStatus": "active",
+      "targetPopulation": "Economically vulnerable rural and urban families identified via SECC 2011 and integrated NFSA/state welfare lists",
+      "includedCategories": [
+        "SECC 2011 deprivation-listed rural households and 11 urban occupational categories",
+        "State-integrated NFSA/ration card families where converged with state health assurance schemes"
+      ],
+      "excludedCategories": [
+        "Households not listed in SECC 2011 / integrated state beneficiary registries (unless covered under 70+ Vay Vandana)"
+      ],
+      "ageRequirements": "No age cap for base SECC-eligible family members",
+      "incomeRequirements": "Determined via SECC 2011 deprivation/occupational parameters or converged state BPL/NFSA criteria",
+      "employmentRequirements": "General public / unorganised urban occupational groups under SECC; formal govt employees generally covered under EHS/CGHS",
+      "residencyRequirements": "Indian resident listed in eligible state/national beneficiary database; portable across India",
+      "dependencyConditions": "No restriction on family size or gender for listed household members on the family floater",
+      "rationCardRequirements": "SECC 2011 is foundational; NFSA/state ration card is integrated for beneficiary search and state convergence",
+      "existingInsuranceRestrictions": "Can coexist with private insurance; coordination applies with converged state schemes like Dr. NTR Vaidya Seva in Andhra Pradesh",
+      "specialExceptions": "Pre-existing diseases covered from day one; national portability allows cashless care at empaneled hospitals in any participating state",
+      "coverageLimits": "Up to ₹5,00,000 per family per year on a family floater basis",
+      "coveredTreatments": "Secondary and tertiary care hospitalization across listed medical and surgical packages, including pre- and post-hospitalization as per package rules",
+      "treatmentExclusions": "Standalone OPD consultations not tied to covered hospitalization packages; cosmetic/non-listed procedures",
+      "hospitalNetworkRequirements": "Empaneled public and private hospitals under AB PM-JAY / NHA",
+      "requiredDocuments": [
+        "Aadhaar card or recognized government photo ID (for official e-KYC at portal/desk only)",
+        "Ration card / Family ID / PM-JAY letter for database lookup",
+        "Mobile number for OTP verification"
+      ],
+      "applicationProcedure": "No open self-application for base SECC list; check eligibility on beneficiary.nha.gov.in, Ayushman App, CSC, or hospital Ayushman Mitra desk to generate Ayushman Card via e-KYC",
+      "renewalRequirements": "Annual coverage resets automatically for active verified beneficiaries; e-KYC card remains valid",
+      "claimProcedure": "Cashless pre-authorisation initiated by the empaneled hospital Ayushman Mitra desk using Ayushman Card",
+      "officialAssistanceChannels": [
+        "Toll-free Helpline: 14555",
+        "NHA Beneficiary Portal: https://beneficiary.nha.gov.in",
+        "Empaneled Hospital Ayushman Mitra Desk & CSC"
+      ],
+      "officialSourceUrls": [
+        "https://nha.gov.in/",
+        "https://pmjay.gov.in/",
+        "https://beneficiary.nha.gov.in/"
+      ],
+      "governmentOrderRef": "MoHFW / NHA AB PM-JAY Operational Guidelines",
+      "effectiveDate": "2018-09-23",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "coverage": "Official NHA / PM-JAY guidelines specify ₹5,00,000 annual family floater cover across secondary and tertiary hospitalization.",
+        "eligibility": "Rooted in SECC 2011 rural deprivation & urban occupational criteria plus NHA-integrated NFSA/state registries."
+      },
+      "unresolvedNotes": "Exact state-level convergence rules between PM-JAY and AP Dr. NTR Vaidya Seva under AP Universal Health Policy require hospital desk verification for specific packages.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "ab-pmjay-vaya-vandana",
+      "officialName": "Ayushman Vay Vandana (AB PM-JAY Senior Citizen 70+ Extension)",
+      "alternativeNames": ["Ayushman Vay Vandana", "Vaya Vandana", "PM-JAY 70+", "Senior Citizen 70+ Ayushman"],
+      "teluguName": "ఆయుష్మాన్ వయ వందన (70+ వృద్ధుల పథకం)",
+      "jurisdiction": "central",
+      "states": ["All India"],
+      "operationalStatus": "active",
+      "targetPopulation": "All Indian senior citizens aged 70 years and above, irrespective of income or socio-economic status",
+      "includedCategories": [
+        "Every Indian citizen aged 70+ (age verified as per Aadhaar)",
+        "Senior citizens aged 70+ with private health insurance or ESIC coverage (concurrently eligible)"
+      ],
+      "excludedCategories": [
+        "Individuals under age 70 (evaluated under base PM-JAY or state schemes)",
+        "CGHS, ECHS, or Ayushman CAPF beneficiaries who choose to retain their existing central public scheme (cannot draw both simultaneously)"
+      ],
+      "ageRequirements": "Strictly 70 years and above (as recorded in Aadhaar)",
+      "incomeRequirements": "None — universal across all income groups",
+      "employmentRequirements": "Open to all regardless of past or present employment; CGHS/ECHS/CAPF retirees must exercise a one-time choice",
+      "residencyRequirements": "Indian citizen",
+      "dependencyConditions": "Individual/senior-specific card; if family already has AB PM-JAY cover, senior 70+ gets an exclusive additional ₹5 lakh top-up",
+      "rationCardRequirements": "Not required for 70+ Vay Vandana eligibility",
+      "existingInsuranceRestrictions": "Concurrent benefits permitted with private health insurance and ESIC; mutually exclusive choice required if already availing CGHS, ECHS, or CAPF",
+      "specialExceptions": "All pre-existing diseases covered from day one with no waiting period; extra ₹5 lakh/year exclusive top-up if family already holds AB PM-JAY",
+      "coverageLimits": "Up to ₹5,00,000 per year (or ₹5,00,000 exclusive top-up on top of existing family PM-JAY base cover)",
+      "coveredTreatments": "Secondary and tertiary hospitalization packages across empaneled hospitals",
+      "treatmentExclusions": "Non-hospitalization routine OPD outside package norms",
+      "hospitalNetworkRequirements": "AB PM-JAY empaneled public and private hospitals",
+      "requiredDocuments": [
+        "Aadhaar card showing age 70+ (used officially on NHA portal/Ayushman App only)",
+        "Mobile number for e-KYC"
+      ],
+      "applicationProcedure": "Enroll online via beneficiary.nha.gov.in or the Ayushman App using Aadhaar e-KYC, or at an empaneled hospital Ayushman Mitra desk",
+      "renewalRequirements": "Annual cover renewal under NHA framework",
+      "claimProcedure": "Cashless treatment via Vay Vandana card at empaneled hospital desk",
+      "officialAssistanceChannels": [
+        "Toll-free Helpline: 14555",
+        "Portal: https://beneficiary.nha.gov.in"
+      ],
+      "officialSourceUrls": [
+        "https://nha.gov.in/",
+        "https://pib.gov.in/",
+        "https://beneficiary.nha.gov.in/"
+      ],
+      "governmentOrderRef": "Union Cabinet / PIB & MoHFW AB PM-JAY 70+ Expansion Guidelines (2024)",
+      "effectiveDate": "2024-10-29",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "universalAge70": "PIB/MoHFW confirms universal ₹5 lakh annual cover for all citizens aged 70+ irrespective of income, with day-1 PED coverage.",
+        "choiceRule": "CGHS/ECHS/CAPF beneficiaries must choose between existing scheme and Vay Vandana; private insurance & ESIC holders are concurrently eligible."
+      },
+      "unresolvedNotes": "Whether a specific CGHS/ECHS beneficiary should switch depends on comparing outpatient/medication continuity under CGHS/ECHS vs inpatient Vay Vandana cover; user must decide carefully.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "cghs",
+      "officialName": "Central Government Health Scheme (CGHS)",
+      "alternativeNames": ["CGHS", "Central Govt Health Scheme"],
+      "teluguName": "కేంద్ర ప్రభుత్వ ఉద్యోగుల ఆరోగ్య పథకం (CGHS)",
+      "jurisdiction": "central",
+      "states": ["All India (CGHS covered cities & empaneled hospitals)"],
+      "operationalStatus": "active",
+      "targetPopulation": "Serving Central Government employees, Central Civil pensioners, and eligible dependent family members",
+      "includedCategories": [
+        "Serving Central Government employees and pensioners drawing pension from Central Civil Estimates",
+        "Spouse (no income limit)",
+        "Dependent parents normally residing with cardholder with combined monthly income <= ₹9,000 + Dearness Relief",
+        "Dependent unemployed unmarried son up to age 25 (no age limit if permanently disabled under RPwD criteria)",
+        "Dependent unmarried/unemployed daughter (no upper age limit) and eligible widowed/divorced/separated dependent daughter"
+      ],
+      "excludedCategories": [
+        "State government employees (covered under state schemes such as AP EHS)",
+        "Earning children, married sons/daughters (subject to specific dependency exceptions), or sons aged 25+ without qualifying permanent disability",
+        "Parents whose monthly income from all sources exceeds ₹9,000 + DR or who do not normally reside with the cardholder"
+      ],
+      "ageRequirements": "Son covered until age 25, marriage, or starting earning (whichever earlier; lifelong if >=40% certified permanent disability); daughter covered until marriage or starting earning with no upper age limit; no upper age limit for spouse or dependent parents",
+      "incomeRequirements": "Dependent parents/dependants total monthly income from all sources must not exceed ₹9,000/month + applicable Dearness Relief (no income cap for spouse)",
+      "employmentRequirements": "Serving Central Government employee or Central Civil pensioner (note: Railways, Defence/ECHS, and some autonomous bodies have distinct rules)",
+      "residencyRequirements": "Residing in CGHS-covered areas (or pensioners opting for OPD/IPD under CGHS card rules); dependent parents must normally reside with cardholder",
+      "dependencyConditions": "Strict dependency, residency, marital, and income criteria per MoHFW/DoPT; female employees may cover either own parents or parents-in-law",
+      "rationCardRequirements": "Not applicable",
+      "existingInsuranceRestrictions": "CGHS beneficiaries aged 70+ cannot simultaneously avail AB PM-JAY Vay Vandana (must choose one); private top-up insurance may be held separately",
+      "specialExceptions": "Permanent disability exception removes age 25 cap for sons; female govt employee choice between own parents and parents-in-law",
+      "coverageLimits": "Comprehensive OPD, diagnostics, medicines, and IPD hospitalization at CGHS package rates (cashless for pensioners/specified categories at empaneled hospitals)",
+      "coveredTreatments": "Allopathic, AYUSH OPD, specialist consultations, diagnostics, inpatient surgeries, and listed implants at CGHS-approved rates",
+      "treatmentExclusions": "Non-entitled cosmetic/experimental items; reimbursements above CGHS ceiling rates unless specially approved",
+      "hospitalNetworkRequirements": "CGHS Wellness Centres and CGHS-empaneled hospitals (plus emergency treatment in recognized/private hospitals subject to reimbursement rules)",
+      "requiredDocuments": [
+        "CGHS Plastic Card / Index Card",
+        "Serving employee department verification or Pension Payment Order (PPO)",
+        "Dependency & income declaration for parents/adult children"
+      ],
+      "applicationProcedure": "Apply through employer administrative office (serving) or online/CGHS Additional Director office with PPO and contribution (pensioners)",
+      "renewalRequirements": "Periodic card renewal for serving employees; lifetime card option for pensioners on one-time lump-sum contribution",
+      "claimProcedure": "Cashless at CGHS-empaneled hospitals with valid CGHS card/referral (or direct emergency admission); serving employees submit reimbursement bills via department DDO",
+      "officialAssistanceChannels": [
+        "CGHS Official Portal: https://cghs.mohfw.gov.in/",
+        "CGHS Helpline & Wellness Centre CMO In-charge"
+      ],
+      "officialSourceUrls": [
+        "https://mohfw.gov.in/",
+        "https://pib.gov.in/"
+      ],
+      "governmentOrderRef": "MoHFW CGHS Dependency & 7th CPC Income Ceiling (₹9,000 + DR) Orders",
+      "effectiveDate": "1954-07-01",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "dependencyIncome": "MoHFW/PIB 7th CPC rules set parent/dependent monthly income ceiling at ₹9,000 + DR and require normal residence with cardholder.",
+        "childrenAge": "Son eligible up to age 25/earning/marriage (exempt if permanently disabled); unmarried/unemployed daughter has no upper age cap."
+      },
+      "unresolvedNotes": "Exact current Dearness Relief percentage updates periodically; families near the ₹9,000 + DR threshold should verify exact current ceiling with their CGHS Wellness Centre.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "esic",
+      "officialName": "Employees' State Insurance Scheme (ESIC)",
+      "alternativeNames": ["ESIC", "ESI", "Employees State Insurance"],
+      "teluguName": "ఉద్యోగుల రాష్ట్ర బీమా పథకం (ESIC)",
+      "jurisdiction": "central",
+      "states": ["All India (notified ESI implemented areas)"],
+      "operationalStatus": "active",
+      "targetPopulation": "Formal-sector factory/establishment employees within wage ceiling and their dependent family members",
+      "includedCategories": [
+        "Employees in covered establishments (typically 10+ workers) earning gross wages up to ₹21,000/month (₹25,000/month for Persons with Disabilities)",
+        "Spouse and eligible dependent children",
+        "Wholly dependent parents whose combined monthly income from all sources does not exceed ₹9,000/month"
+      ],
+      "excludedCategories": [
+        "Employees earning above ₹21,000/month at entry (unless PwD up to ₹25,000 or already covered during contribution period)",
+        "Parents whose monthly income exceeds ₹9,000/month"
+      ],
+      "ageRequirements": "No upper or lower age limit for dependent parents under ESIC medical benefit",
+      "incomeRequirements": "Employee monthly wage <= ₹21,000 (<= ₹25,000 for PwD); dependent parents' combined income <= ₹9,000/month",
+      "employmentRequirements": "Registered Insured Person (IP) employed in an ESIC-covered establishment",
+      "residencyRequirements": "Implemented ESI area / registered dispensary mapping (dependents may use family ESI facility)",
+      "dependencyConditions": "Under Section 2(11) ESI rules, spouse, minor/unmarried dependent children, and wholly dependent parents (<= ₹9,000/month) are covered",
+      "rationCardRequirements": "Not required",
+      "existingInsuranceRestrictions": "ESIC members aged 70+ can concurrently access AB PM-JAY Vay Vandana",
+      "specialExceptions": "Higher wage ceiling of ₹25,000/month for Persons with Disabilities (PwD); no expenditure cap on medical care for eligible IPs/dependants",
+      "coverageLimits": "Full medical care (OPD, specialist, hospitalization, medicines) with no upper monetary ceiling for eligible beneficiaries",
+      "coveredTreatments": "Primary, secondary, and super-specialty hospitalization via ESIC/ESIS hospitals and tie-up hospitals",
+      "treatmentExclusions": "Non-referred private hospital care unless certified medical emergency",
+      "hospitalNetworkRequirements": "ESIC Dispensaries, ESIC/ESIS Hospitals, and ESIC tie-up private hospitals (referral required for non-emergency tie-up care)",
+      "requiredDocuments": [
+        "ESIC Pehchan Card / Insurance Number",
+        "Family declaration (Form 1 / e-Pehchan portal) listing dependent parents",
+        "Employer contribution verification"
+      ],
+      "applicationProcedure": "Registered automatically by employer on ESIC portal; employee declares dependent family members on IP portal / employer HR",
+      "renewalRequirements": "Linked to active contribution periods under ESI Act",
+      "claimProcedure": "Visit mapped ESIC dispensary/hospital with e-Pehchan card; obtain referral for tie-up super-specialty hospital or claim emergency reimbursement",
+      "officialAssistanceChannels": [
+        "ESIC Official Portal: https://esic.gov.in/",
+        "ESIC Toll-free Helpline: 1800-11-2526"
+      ],
+      "officialSourceUrls": [
+        "https://esic.gov.in/"
+      ],
+      "governmentOrderRef": "ESI Act, 1948 / Section 2(11) & Central Wage Ceiling Rules",
+      "effectiveDate": "1952-02-24",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "wageCeiling": "ESIC wage threshold is ₹21,000/month (₹25,000/month for PwD); dependent parents income cap is ₹9,000/month with no age cap."
+      },
+      "unresolvedNotes": "Under the Code on Social Security implementation, verify with employer HR whether establishment is actively contributing.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "echs",
+      "officialName": "Ex-Servicemen Contributory Health Scheme (ECHS)",
+      "alternativeNames": ["ECHS", "Ex-Servicemen Health Scheme"],
+      "teluguName": "మాజీ సైనికుల ఆరోగ్య పథకం (ECHS)",
+      "jurisdiction": "central",
+      "states": ["All India"],
+      "operationalStatus": "active",
+      "targetPopulation": "Ex-servicemen pensioners of Armed Forces and their eligible dependent family members",
+      "includedCategories": [
+        "Ex-servicemen pensioners drawing military pension and eligible war widows",
+        "Spouse",
+        "Dependent parents normally residing with ESM with income <= ₹9,000 + DR/month",
+        "Unemployed unmarried son <25 years (lifelong if permanently disabled >=40%)",
+        "Unmarried/unemployed daughter (no upper age limit) & eligible widowed/divorced dependent daughter"
+      ],
+      "excludedCategories": [
+        "Non-pensioner ex-servicemen who do not meet ECHS ESM pensioner criteria",
+        "Earning or married children; parents with monthly income above ₹9,000 + DR"
+      ],
+      "ageRequirements": "Son up to 25 years (exempt if permanently disabled); unmarried/unemployed daughter has no upper age limit",
+      "incomeRequirements": "Dependent parents/dependants monthly income from all sources <= ₹9,000 + DR",
+      "employmentRequirements": "Retired Armed Forces Ex-Serviceman (ESM) pensioner",
+      "residencyRequirements": "Indian resident; dependent parents normally residing with ESM",
+      "dependencyConditions": "Adopts DoPT/CGHS dependency income & age rules",
+      "rationCardRequirements": "Not required",
+      "existingInsuranceRestrictions": "ECHS members aged 70+ must choose between ECHS and AB PM-JAY Vay Vandana (cannot draw both concurrently)",
+      "specialExceptions": "Permanent disability exception for children past 25",
+      "coverageLimits": "Cashless medical treatment at ECHS Polyclinics, Service Hospitals, and empaneled civil hospitals with no monetary cap on approved treatments",
+      "coveredTreatments": "Comprehensive OPD, medicines, diagnostics, and IPD hospitalization",
+      "treatmentExclusions": "Non-referred elective private hospital admissions outside emergency norms",
+      "hospitalNetworkRequirements": "ECHS Polyclinics, Armed Forces Service Hospitals, and ECHS-empaneled civil hospitals",
+      "requiredDocuments": [
+        "ECHS 64KB Smart Card",
+        "PPO / ESM Discharge Book",
+        "Polyclinic referral (for non-emergency empaneled hospital admission)"
+      ],
+      "applicationProcedure": "Apply online via echs.gov.in and verify at mapped ECHS Polyclinic / Station HQ",
+      "renewalRequirements": "Periodic dependency certificate/status update for adult dependents as per ECHS rules",
+      "claimProcedure": "Visit ECHS Polyclinic for referral to empaneled hospital; in life-threatening emergencies, admit to nearest hospital and report to Polyclinic within prescribed time",
+      "officialAssistanceChannels": [
+        "Official ECHS Portal: https://echs.gov.in/"
+      ],
+      "officialSourceUrls": [
+        "https://echs.gov.in/",
+        "https://pib.gov.in/"
+      ],
+      "governmentOrderRef": "Ministry of Defence / DESW ECHS Dependency & 7th CPC Income Orders",
+      "effectiveDate": "2003-04-01",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "dependency": "ECHS follows DoPT/MoHFW dependency criteria (₹9,000 + DR parent income cap, son <25 unless disabled, unmarried unemployed daughter no age cap).",
+        "choiceRule": "PIB confirms ECHS 70+ beneficiaries must choose between ECHS and AB PM-JAY Vay Vandana."
+      },
+      "unresolvedNotes": "Exact emergency intimation hours and recent regional ECHS empaneled hospital lists should be checked on echs.gov.in.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "mohfw-ran",
+      "officialName": "Rashtriya Arogya Nidhi (RAN) – Umbrella Scheme",
+      "alternativeNames": ["RAN", "Rashtriya Arogya Nidhi"],
+      "teluguName": "రాష్ట్రీయ ఆరోగ్య నిధి (RAN)",
+      "jurisdiction": "central",
+      "states": ["All India"],
+      "operationalStatus": "active",
+      "targetPopulation": "Poor/BPL patients suffering from major life-threatening diseases treated at Government hospitals",
+      "includedCategories": [
+        "PM-JAY beneficiaries (for treatments/packages not covered under PM-JAY)",
+        "Antyodaya Anna Yojana (AAY) cardholders",
+        "Eligible BPL patients receiving care in Government super-specialty hospitals / Institutes of National Importance"
+      ],
+      "excludedCategories": [
+        "Patients treated at private hospitals",
+        "Families above poverty line / non-eligible income bracket",
+        "Central/State Government or PSU employees"
+      ],
+      "ageRequirements": "All ages",
+      "incomeRequirements": "Below threshold poverty line (BPL) / AAY / PM-JAY SECC status with Tehsildar/SDM/BDO-certified income proof",
+      "employmentRequirements": "Excludes regular Government / PSU employees",
+      "residencyRequirements": "Indian resident",
+      "dependencyConditions": "Patient-specific one-time grant",
+      "rationCardRequirements": "BPL / AAY ration card or PM-JAY ID + original Income Certificate",
+      "existingInsuranceRestrictions": "Intended for gaps not covered by PM-JAY or other schemes",
+      "specialExceptions": "Includes rare disease component under RAN umbrella guidelines",
+      "coverageLimits": "Up to ₹15,00,000 one-time financial assistance (processed via NHA IT platform)",
+      "coveredTreatments": "Major life-threatening diseases (cardiac, oncology, renal, neurology, rare diseases) at Government hospitals",
+      "treatmentExclusions": "Private hospital treatments; routine/minor illnesses",
+      "hospitalNetworkRequirements": "Strictly Government Hospitals / Super-specialty Govt Institutions / Institutes of National Importance",
+      "requiredDocuments": [
+        "Original Income Certificate from Tehsildar/SDM/BDO",
+        "BPL / AAY Ration Card or PM-JAY ID",
+        "Application signed by treating doctor and Medical Superintendent (MS) of the Govt hospital"
+      ],
+      "applicationProcedure": "Hospital Medical Social Worker / MS submits application with cost estimate through the NHA/MoHFW RAN channel",
+      "renewalRequirements": "One-time assistance per approved case",
+      "claimProcedure": "Funds released directly to the Government Hospital / Medical Superintendent; no cash paid to patient",
+      "officialAssistanceChannels": [
+        "MoHFW Portal: https://mohfw.gov.in/",
+        "Government Hospital Medical Superintendent / Social Welfare Office"
+      ],
+      "officialSourceUrls": [
+        "https://mohfw.gov.in/",
+        "https://pib.gov.in/"
+      ],
+      "governmentOrderRef": "MoHFW Revamped RAN Umbrella Scheme Guidelines via NHA IT Platform",
+      "effectiveDate": "1997-01-01",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "govtHospitalOnly": "MoHFW/PIB guidelines restrict RAN strictly to Government hospitals and cap revamped one-time grants up to ₹15 lakh."
+      },
+      "unresolvedNotes": "Rare-disease specific sub-component limits follow separate MoHFW rare-disease notifications.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "mohfw-hmdg",
+      "officialName": "Health Minister's Discretionary Grant (HMDG)",
+      "alternativeNames": ["HMDG", "Health Minister Grant"],
+      "teluguName": "కేంద్ర ఆరోగ్య మంత్రి విచక్షణా నిధి (HMDG)",
+      "jurisdiction": "central",
+      "states": ["All India"],
+      "operationalStatus": "active",
+      "targetPopulation": "Indigent patients with annual family income <= ₹1,25,000 treated at Government hospitals",
+      "includedCategories": [
+        "Poor patients with annual family income <= ₹1,25,000",
+        "NFSA beneficiaries (other than AAY, who are covered under RAN) lacking free treatment facilities"
+      ],
+      "excludedCategories": [
+        "Central/State Government and PSU employees",
+        "Patients treated in private hospitals",
+        "Families with annual income > ₹1,25,000"
+      ],
+      "ageRequirements": "All ages",
+      "incomeRequirements": "Annual family income strictly <= ₹1,25,000",
+      "employmentRequirements": "Excludes Central/State Govt and PSU employees",
+      "residencyRequirements": "Indian resident",
+      "dependencyConditions": "Patient-specific partial assistance",
+      "rationCardRequirements": "NFSA Ration Card / BPL documentation + original Income Certificate",
+      "existingInsuranceRestrictions": "Meant where free facilities/full scheme coverage are unavailable",
+      "specialExceptions": "Discretionary partial financial relief for major life-threatening illnesses",
+      "coverageLimits": "Up to ₹1,25,000 maximum grant",
+      "coveredTreatments": "Major life-threatening diseases hospitalized in Government hospitals",
+      "treatmentExclusions": "Private hospital expenses; reimbursements after discharge outside rules",
+      "hospitalNetworkRequirements": "Strictly Government Hospitals",
+      "requiredDocuments": [
+        "Original Income Certificate (<= ₹1,25,000/year)",
+        "Estimate & application signed by treating doctor and Govt Hospital MS",
+        "Ration card / identity copy"
+      ],
+      "applicationProcedure": "Submit prescribed MoHFW form countersigned by Govt hospital Medical Superintendent",
+      "renewalRequirements": "One-time discretionary grant",
+      "claimProcedure": "Grant sanctioned directly to the Government hospital",
+      "officialAssistanceChannels": [
+        "MoHFW Portal: https://mohfw.gov.in/"
+      ],
+      "officialSourceUrls": [
+        "https://mohfw.gov.in/",
+        "https://pib.gov.in/"
+      ],
+      "governmentOrderRef": "MoHFW HMDG Guidelines",
+      "effectiveDate": "2010-01-01",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "limits": "MoHFW/PIB specifies ₹1,25,000 annual income cap, ₹1,25,000 max grant, Govt hospitals only, and govt/PSU employee exclusion."
+      },
+      "unresolvedNotes": "Verify whether patient qualifies first for higher-cover RAN or state schemes before applying for HMDG.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "pmnrf",
+      "officialName": "Prime Minister's National Relief Fund (PMNRF) – Medical Assistance",
+      "alternativeNames": ["PMNRF", "PM Relief Fund"],
+      "teluguName": "ప్రధానమంత్రి జాతీయ సహాయ నిధి (PMNRF)",
+      "jurisdiction": "central",
+      "states": ["All India"],
+      "operationalStatus": "active",
+      "targetPopulation": "Indigent patients needing partial support for major surgeries/life-threatening illnesses",
+      "includedCategories": [
+        "Poor/indigent patients requiring heart surgery, cancer treatment, kidney transplant, or major life-threatening procedures"
+      ],
+      "excludedCategories": [
+        "Central/State Government, Local Body, and PSU employees",
+        "Reimbursement of already incurred medical expenses",
+        "Recurring outpatient medication expenses"
+      ],
+      "ageRequirements": "All ages",
+      "incomeRequirements": "Indigent / low-income family verified by District Revenue Authority income certificate",
+      "employmentRequirements": "Excludes Govt, Local Body, and PSU employees",
+      "residencyRequirements": "Indian resident",
+      "dependencyConditions": "Patient-specific one-time discretionary grant",
+      "rationCardRequirements": "Income certificate from Revenue Authority (ration card helpful)",
+      "existingInsuranceRestrictions": "Must disclose any other assistance applied for/received (PM-JAY, CMRF, etc.)",
+      "specialExceptions": "Covers both Government hospitals and PMNRF-empaneled private/specialized hospitals",
+      "coverageLimits": "Discretionary partial grant determined by PMO based on estimate and fund availability (no fixed entitlement)",
+      "coveredTreatments": "Major surgeries and life-threatening conditions prior to/during treatment",
+      "treatmentExclusions": "Post-treatment reimbursement; non-empaneled private hospitals; routine OPD",
+      "hospitalNetworkRequirements": "Government Hospitals and PMNRF-empaneled hospitals",
+      "requiredDocuments": [
+        "PMNRF application form (pmnrf.gov.in)",
+        "Original hospital cost estimate (<1 year old) signed by MS/treating doctor",
+        "District Revenue Income Certificate & address/ID proof",
+        "Two passport-size photos"
+      ],
+      "applicationProcedure": "Download form from pmnrf.gov.in and send with original medical estimate and income certificate to PMO, South Block, New Delhi (often forwarded via MP)",
+      "renewalRequirements": "One-time discretionary assistance",
+      "claimProcedure": "Sanctioned amount disbursed directly to the treating hospital",
+      "officialAssistanceChannels": [
+        "Official Portal: https://pmnrf.gov.in/"
+      ],
+      "officialSourceUrls": [
+        "https://pmnrf.gov.in/"
+      ],
+      "governmentOrderRef": "PMO PMNRF Medical Assistance Guidelines",
+      "effectiveDate": "1948-01-01",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "pmnrfRules": "Official pmnrf.gov.in guidelines exclude Govt/PSU employees and retrospective reimbursements; cover Govt & PMNRF-empaneled hospitals."
+      },
+      "unresolvedNotes": "Grant approval and quantum are strictly discretionary; families needing urgent care should not delay admission waiting for PMNRF sanction.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "ap-ntr-vaidya-seva",
+      "officialName": "Dr. NTR Vaidya Seva Scheme (and AP Universal Health Policy)",
+      "alternativeNames": ["NTR Vaidya Seva", "Dr. NTR Vaidya Seva", "Aarogyasri", "YSR Aarogyasri", "AP Universal Health"],
+      "teluguName": "డా. ఎన్టీఆర్ వైద్య సేవ పథకం (ఆరోగ్యశ్రీ)",
+      "jurisdiction": "state",
+      "states": ["Andhra Pradesh"],
+      "operationalStatus": "active_policy_transition",
+      "targetPopulation": "Andhra Pradesh families with Rice/White Ration Card or annual family income <= ₹5,00,000 (expanding under AP Universal Health Policy G.O.Ms.No. 122)",
+      "includedCategories": [
+        "AP families holding valid White Ration Card / Rice Card / AAY / Annapurna / RAP / TAP Card",
+        "Families with annual income <= ₹5,00,000, total land <35 acres (wet+dry), and municipal property tax built-up area <3,000 sq ft",
+        "Contractual, outsourced, part-time, sanitary, and honorarium workers earning <= ₹5,00,000/year"
+      ],
+      "excludedCategories": [
+        "Families earning > ₹5,00,000/year under legacy criteria (note: AP G.O.Ms.No. 122 Hybrid Universal Health Policy framework expands risk-pooled coverage — verify current rollout eligibility with Trust/104)",
+        "Regular State Government employees and regular service pensioners (covered separately under AP EHS)"
+      ],
+      "ageRequirements": "All ages on eligible family card",
+      "incomeRequirements": "Annual family income <= ₹5,00,000 (alongside <35 acres land & <3,000 sq ft municipal property criteria under legacy rules; UHC expansion under G.O.Ms.No. 122)",
+      "employmentRequirements": "Open to informal, private (<₹5L), contractual, and outsourced workers; regular AP Govt employees/pensioners use EHS",
+      "residencyRequirements": "Permanent resident of Andhra Pradesh",
+      "dependencyConditions": "Family floater covering listed household members on Rice/Health Card",
+      "rationCardRequirements": "AP Rice Card / White Ration Card / AAY Card (or Income Certificate / NTR Vaidya Seva Health Card)",
+      "existingInsuranceRestrictions": "Integrated with AB PM-JAY under Hybrid Universal Health model (G.O.Ms.No. 122)",
+      "specialExceptions": "Outsourced & contract employees earning under ₹5 lakh remain eligible even if employed in government offices (since they are excluded from regular EHS)",
+      "coverageLimits": "Up to ₹25,00,000 per family per year on a floater basis across listed procedures",
+      "coveredTreatments": "3,257+ medical and surgical procedures across 31 super-specialty categories (cardiology, oncology, neurosurgery, renal, etc.) plus follow-up care",
+      "treatmentExclusions": "Non-listed minor OPD procedures; unempaneled hospitals",
+      "hospitalNetworkRequirements": "Network public and private hospitals empaneled by Dr. NTR Vaidya Seva Trust (within AP and designated outside-AP referral hospitals)",
+      "requiredDocuments": [
+        "AP Rice Card / White Ration Card / Dr. NTR Vaidya Seva Health Card",
+        "Income Certificate (where applying outside Rice Card)",
+        "Aadhaar / e-KYC at hospital Aarogya Mitra desk only"
+      ],
+      "applicationProcedure": "Present Rice Card or Health Card at the Aarogya Mitra (Vaidya Mitra) helpdesk in any network hospital; helpline 104 for card status",
+      "renewalRequirements": "Linked to active AP Rice Card / Health Card registry",
+      "claimProcedure": "100% cashless pre-authorisation managed by hospital Aarogya Mitra coordinator and Dr. NTR Vaidya Seva Trust",
+      "officialAssistanceChannels": [
+        "Official Trust Portal: https://drntrvaidyaseva.ap.gov.in/",
+        "AP Health Dept: https://hmfw.ap.gov.in/",
+        "Toll-free Helpline: 104"
+      ],
+      "officialSourceUrls": [
+        "https://drntrvaidyaseva.ap.gov.in/",
+        "https://hmfw.ap.gov.in/"
+      ],
+      "governmentOrderRef": "AP HM&FW Dept G.O.Ms.No. 122 (Universal Health Policy Hybrid Mode) & Dr. NTR Vaidya Seva Trust Guidelines",
+      "effectiveDate": "2024-06-01",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "coverageAndIncome": "Verified AP rules provide up to ₹25 lakh/family/year across 3,257+ procedures for families with Rice/White Ration Card or <= ₹5 lakh income.",
+        "contractualWorkers": "Contractual/outsourced/honorarium workers earning <= ₹5 lakh qualify under NTR Vaidya Seva rather than regular EHS."
+      },
+      "unresolvedNotes": "Under AP G.O.Ms.No. 122 (Universal Health Policy Hybrid Mode with AB PM-JAY), operational rollout details for families above ₹5 lakh income are transitioning — always verify current card activation on drntrvaidyaseva.ap.gov.in or helpline 104.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "ap-ehs",
+      "officialName": "Andhra Pradesh Employees Health Scheme (EHS)",
+      "alternativeNames": ["EHS", "AP EHS", "Employees Health Scheme"],
+      "teluguName": "ఆంధ్రప్రదేశ్ ఉద్యోగుల ఆరోగ్య పథకం (EHS)",
+      "jurisdiction": "state",
+      "states": ["Andhra Pradesh"],
+      "operationalStatus": "active",
+      "targetPopulation": "Regular AP State Government employees, state service/family pensioners, and their eligible dependent family members",
+      "includedCategories": [
+        "Regular AP State Government employees, service pensioners, family pensioners, AIS & State Higher Judicial officers",
+        "Spouse",
+        "Dependent parents (either biological OR adoptive parents, NOT both)",
+        "Unemployed dependent sons strictly below age 25",
+        "Unmarried, unemployed, divorced, or deserted dependent daughters (no upper age cap)",
+        "Physically or mentally challenged dependent children unable to earn (no age limit)"
+      ],
+      "excludedCategories": [
+        "Part-time, honorary, and dismissed workers; generally excludes contractual/outsourced staff unless separately notified by AP Finance GO",
+        "Sons aged 25+ or employed sons (unless permanently disabled)",
+        "Both biological and adoptive parents simultaneously",
+        "Married or employed daughters"
+      ],
+      "ageRequirements": "Sons covered only below age 25 (exempt if permanently disabled); daughters have no upper age limit while unmarried & unemployed; no age limit for spouse or dependent parents",
+      "incomeRequirements": "Parents must be financially dependent on the employee/pensioner; salary/pension monthly contribution applies (₹90 Slab A/B, ₹120 Slab C)",
+      "employmentRequirements": "Regular serving or retired AP State Government employee/pensioner",
+      "residencyRequirements": "AP State service/pension jurisdiction (cashless at EHS network hospitals including designated Hyderabad/Tirupati centres)",
+      "dependencyConditions": "Biological OR adoptive parents only; unemployed son <25; unmarried/unemployed/divorced/deserted daughter; lifelong for disabled child",
+      "rationCardRequirements": "Not required (uses EHS Health Card & Employee/Pensioner ID)",
+      "existingInsuranceRestrictions": "Distinct from NTR Vaidya Seva (EHS beneficiaries use EHS network, plus APIMA Medical Reimbursement for non-network emergencies)",
+      "specialExceptions": "Lifelong dependency for permanently disabled children regardless of age; parallel APIMA 1972 medical reimbursement option when cashless EHS is unavailable",
+      "coverageLimits": "Cashless treatment across listed therapies at CGHS Hyderabad / EHS package rates with slab-based ward entitlement (Slab A/B Semi-Private, Slab C Private)",
+      "coveredTreatments": "Cashless IPD surgeries, chronic disease outpatient therapies, diagnostics, and follow-up care at EHS network hospitals",
+      "treatmentExclusions": "Non-listed cosmetic treatments; unapproved non-network elective admissions",
+      "hospitalNetworkRequirements": "EHS-empaneled hospitals under Dr. NTR Vaidya Seva Health Care Trust",
+      "requiredDocuments": [
+        "AP EHS Health Card (downloaded from Trust EHS portal)",
+        "Employee ID / Pension Payment Order (PPO)",
+        "Dependent family member Aadhaar/birth/disability certificate as applicable"
+      ],
+      "applicationProcedure": "Enroll via DDO/Treasury on the Dr. NTR Vaidya Seva / EHS portal and download EHS Health Card",
+      "renewalRequirements": "Ongoing via monthly ₹90/₹120 payroll/pension deduction",
+      "claimProcedure": "Cashless via EHS Aarogya Mitra desk at empaneled hospital; fallback to APIMA 1972 reimbursement via DDO if emergency/non-network",
+      "officialAssistanceChannels": [
+        "EHS / Trust Portal: https://drntrvaidyaseva.ap.gov.in/",
+        "AP Finance Dept: https://www.apfinance.gov.in/",
+        "Helpline: 104"
+      ],
+      "officialSourceUrls": [
+        "https://drntrvaidyaseva.ap.gov.in/",
+        "https://hmfw.ap.gov.in/",
+        "https://www.apfinance.gov.in/"
+      ],
+      "governmentOrderRef": "AP HM&FW / Finance Dept EHS Rules & Slab Contribution (₹90/₹120) Orders",
+      "effectiveDate": "2013-12-04",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "dependencyRules": "EHS rules specify: biological OR adoptive parents (not both), unemployed son <25, unmarried/unemployed/divorced/deserted daughter (no age cap), disabled child no age cap.",
+        "contributions": "Monthly contribution is ₹90 (Slab A/B Grades I–XVII) and ₹120 (Slab C Grades XVIII–XXXII)."
+      },
+      "unresolvedNotes": "Exact parent income threshold under current AP Finance circulars or any new GOs for contractual/outsourced staff should be confirmed with the employee's DDO/Treasury.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "ap-medical-reimbursement",
+      "officialName": "Andhra Pradesh Medical Reimbursement Scheme (APIMA Rules, 1972)",
+      "alternativeNames": ["AP Medical Reimbursement", "APIMA 1972", "APIMA Rules"],
+      "teluguName": "ఆంధ్రప్రదేశ్ ప్రభుత్వ వైద్య ఖర్చుల రీయింబర్స్‌మెంట్ (APIMA 1972)",
+      "jurisdiction": "state",
+      "states": ["Andhra Pradesh"],
+      "operationalStatus": "active",
+      "targetPopulation": "Regular AP State Government employees, service/family pensioners, and their eligible dependents for emergency or non-network recognized hospital expenses",
+      "includedCategories": [
+        "Regular AP State Government employees, pensioners, family pensioners, AIS & Judicial officers",
+        "Eligible dependents matching EHS/APIMA family definition"
+      ],
+      "excludedCategories": [
+        "Part-time, honorary, dismissed workers, pensioners with 100% pension cut",
+        "Contractual/outsourced workers (unless covered by explicit targeted GO)"
+      ],
+      "ageRequirements": "Follows EHS/APIMA dependency age limits for children",
+      "incomeRequirements": "Parents must meet government-prescribed dependency rules",
+      "employmentRequirements": "Regular AP State Government employee or pensioner",
+      "residencyRequirements": "AP State government service/pensioner",
+      "dependencyConditions": "Spouse, dependent children, and dependent parents under APIMA Rules, 1972",
+      "rationCardRequirements": "Not required",
+      "existingInsuranceRestrictions": "Operates in parallel with EHS for cases where cashless EHS was not availed (e.g., emergency/non-network recognized hospital)",
+      "specialExceptions": "Routinely extended by AP HM&FW/Finance GOs alongside cashless EHS; covers CGHS Hyderabad rates inside state / CGHS Delhi rates outside state / NIMS & SVIMS institutional rates",
+      "coverageLimits": "Reimbursement capped at CGHS Hyderabad package rates (inside state) or CGHS Delhi rates (outside state)",
+      "coveredTreatments": "Emergency hospitalization and treatment at recognized hospitals when EHS cashless is not used",
+      "treatmentExclusions": "Non-recognized private clinics without emergency/essentiality certification; expenses exceeding CGHS ceiling rates",
+      "hospitalNetworkRequirements": "Government hospitals, NIMS/SVIMS, and recognized private referral hospitals",
+      "requiredDocuments": [
+        "Original hospital itemized bills and payment vouchers",
+        "Discharge summary & Essentiality Certificate signed by authorized medical officer",
+        "Valid Employee ID / PPO / EHS card"
+      ],
+      "applicationProcedure": "Submit reimbursement dossier through DDO / Treasury for scrutiny via Dr. NTR Vaidya Seva Trust medical scrutiny channels",
+      "renewalRequirements": "Per-claim reimbursement",
+      "claimProcedure": "Post-treatment reimbursement claim routed through DDO/Treasury and Trust scrutiny",
+      "officialAssistanceChannels": [
+        "AP Finance / DDO Office & https://www.apfinance.gov.in/",
+        "AP HM&FW: https://hmfw.ap.gov.in/"
+      ],
+      "officialSourceUrls": [
+        "https://hmfw.ap.gov.in/",
+        "https://www.apfinance.gov.in/"
+      ],
+      "governmentOrderRef": "APIMA Rules, 1972 & Periodic AP HM&FW Extension GOs",
+      "effectiveDate": "1972-01-01",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "ratesAndScope": "Reimburses recognized/emergency expenses at CGHS Hyderabad/Delhi rates when parallel EHS cashless was not used; regularly extended via state GOs."
+      },
+      "unresolvedNotes": "Verify current extension GO validity date and monetary scrutiny ceiling with DDO before submitting bills.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "ap-wjhs",
+      "officialName": "Andhra Pradesh Working Journalists Health Scheme (WJHS)",
+      "alternativeNames": ["WJHS", "Journalists Health Scheme AP"],
+      "teluguName": "ఆంధ్రప్రదేశ్ వర్కింగ్ జర్నలిస్టుల ఆరోగ్య పథకం (WJHS)",
+      "jurisdiction": "state",
+      "states": ["Andhra Pradesh"],
+      "operationalStatus": "active",
+      "targetPopulation": "Accredited working journalists in Andhra Pradesh and their eligible dependent family members",
+      "includedCategories": [
+        "Working journalists (reporters, correspondents, editors, photographers) accredited by AP I&PR Department",
+        "Spouse, dependent children, and dependent parents"
+      ],
+      "excludedCategories": [
+        "Non-accredited media staff or non-residents of Andhra Pradesh"
+      ],
+      "ageRequirements": "All ages under family card dependency rules",
+      "incomeRequirements": "No commercial income cap (based on I&PR accreditation, patterned alongside EHS)",
+      "employmentRequirements": "Accredited Working Journalist under AP Information & Public Relations (I&PR) Department",
+      "residencyRequirements": "Resident of Andhra Pradesh",
+      "dependencyConditions": "Covers journalist, spouse, dependent children, and dependent parents",
+      "rationCardRequirements": "Not required (uses I&PR accreditation & WJHS Health Card)",
+      "existingInsuranceRestrictions": "Operated via Dr. NTR Vaidya Seva Trust distinct from general public Rice Card category",
+      "specialExceptions": "No annual cap on frequency of listed treatments within allotted coverage limits",
+      "coverageLimits": "Cashless coverage as per WJHS card limits across listed procedures at network hospitals",
+      "coveredTreatments": "Listed inpatient surgeries, therapies, emergency care, specified chronic conditions, and pre/post-hospitalization",
+      "treatmentExclusions": "Non-listed elective/cosmetic treatments",
+      "hospitalNetworkRequirements": "Network private and government hospitals under Dr. NTR Vaidya Seva Trust",
+      "requiredDocuments": [
+        "AP I&PR Accreditation Card",
+        "WJHS Digital Health Card",
+        "Family dependency proof"
+      ],
+      "applicationProcedure": "Enroll via AP I&PR / Dr. NTR Vaidya Seva Trust portal and download WJHS Health Card",
+      "renewalRequirements": "Linked to active I&PR accreditation renewal",
+      "claimProcedure": "Cashless pre-authorisation at network hospital Aarogya Mitra desk",
+      "officialAssistanceChannels": [
+        "Portal: https://drntrvaidyaseva.ap.gov.in/",
+        "AP HM&FW: https://hmfw.ap.gov.in/"
+      ],
+      "officialSourceUrls": [
+        "https://drntrvaidyaseva.ap.gov.in/",
+        "https://hmfw.ap.gov.in/"
+      ],
+      "governmentOrderRef": "AP HM&FW & I&PR Dept WJHS Guidelines",
+      "effectiveDate": "2015-01-01",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "eligibility": "Covers AP I&PR-accredited working journalists, spouse, dependent children, and dependent parents through Dr. NTR Vaidya Seva Trust network."
+      },
+      "unresolvedNotes": "Exact current annual monetary cap under latest AP GO should be verified via drntrvaidyaseva.ap.gov.in or helpline 104.",
+      "version": "2026.11.1"
+    },
+    {
+      "id": "ap-cmrf",
+      "officialName": "Andhra Pradesh Chief Minister's Relief Fund (AP CMRF)",
+      "alternativeNames": ["CMRF", "AP CMRF", "Chief Minister Relief Fund"],
+      "teluguName": "ఆంధ్రప్రదేశ్ ముఖ్యమంత్రి సహాయ నిధి (CMRF)",
+      "jurisdiction": "state",
+      "states": ["Andhra Pradesh"],
+      "operationalStatus": "active",
+      "targetPopulation": "Economically weaker / BPL distressed families in Andhra Pradesh needing major medical financial relief",
+      "includedCategories": [
+        "AP BPL / economically weaker residents with White Ration Card, Rice Card, or official Income Certificate",
+        "Patients needing Letter of Credit (LOC) before/during emergency care or partial post-treatment reimbursement"
+      ],
+      "excludedCategories": [
+        "Regular Central or State Government employees and their family dependents (explicitly excluded in AP CMRF declaration)"
+      ],
+      "ageRequirements": "All ages",
+      "incomeRequirements": "Economically weaker / BPL status proven by White Ration Card / Rice Card or official Income Certificate",
+      "employmentRequirements": "Excludes regular Central/State Government employees",
+      "residencyRequirements": "Resident of Andhra Pradesh",
+      "dependencyConditions": "Applies to distressed individual/family applicant",
+      "rationCardRequirements": "White Ration Card / Rice Card or official Income Certificate",
+      "existingInsuranceRestrictions": "Must declare any overlapping assistance from Dr. NTR Vaidya Seva or private insurance; evaluates uncovered gap",
+      "specialExceptions": "Offers BOTH pre-treatment Letter of Credit (LOC, including fast same-day emergency LOC) and post-treatment Medical Reimbursement",
+      "coverageLimits": "Discretionary sanction based on hospital estimate/bills and CMRF guidelines (not a fixed insurance sum insured)",
+      "coveredTreatments": "Major surgeries, cancer, kidney transplant, cardiac and critical care",
+      "treatmentExclusions": "Claims already fully reimbursed by another scheme/insurer; regular government employees",
+      "hospitalNetworkRequirements": "Recognized / network hospitals for LOC; recognized hospitals for reimbursement",
+      "requiredDocuments": [
+        "AP CMRF Application Form (LOC or Reimbursement)",
+        "White Ration Card / Rice Card or Income Certificate",
+        "Hospital estimate (for LOC) or original Discharge Summary + Final Bills (for Reimbursement)",
+        "Medical reports (scans/biopsy/etc.) & applicant bank passbook/cancelled cheque"
+      ],
+      "applicationProcedure": "Download form on apcmrf.ap.gov.in; submit with medical estimate/bills via official CMRF / District Collector / local public representative forwarding channel",
+      "renewalRequirements": "Case-by-case one-time relief",
+      "claimProcedure": "LOC paid directly to hospital prior to treatment; reimbursement credited to applicant bank account after verification",
+      "officialAssistanceChannels": [
+        "Official Portal: https://apcmrf.ap.gov.in/"
+      ],
+      "officialSourceUrls": [
+        "https://apcmrf.ap.gov.in/"
+      ],
+      "governmentOrderRef": "Government of Andhra Pradesh CMRF Medical Assistance Guidelines",
+      "effectiveDate": "2014-06-02",
+      "lastVerifiedDate": "2026-11-27",
+      "ruleEvidence": {
+        "apCmrfRules": "Official apcmrf.ap.gov.in rules cover BPL/Rice Card/Income Certificate holders via LOC & Reimbursement and exclude regular Central/State Govt employees."
+      },
+      "unresolvedNotes": "Quantum sanctioned is discretionary; confirm LOC acceptance with the treating hospital billing office before admission.",
+      "version": "2026.11.1"
+    }
+  ]
+}
