@@ -124,3 +124,67 @@ test('Editing scenario values dynamically updates eligibility outcomes and suppo
   });
   assert.ok(/do not pay regular illness hospitalization/i.test(abhaRes.replyText) || abhaRes.bimaCards.length > 0);
 });
+
+test('Vercel serverless adapter handles pre-parsed req.body and __path rewrites for all core API routes', async () => {
+  const { default: vercelHandler } = await import('../../api/index.mjs');
+
+  const invokeMock = (method, url, bodyObj = undefined) =>
+    new Promise((resolve) => {
+      const headers = {};
+      const req = {
+        method,
+        url,
+        headers: { 'content-type': 'application/json', host: 'jeevansetu.vercel.app' },
+        ...(bodyObj !== undefined ? { body: bodyObj } : {}),
+      };
+      const res = {
+        statusCode: 200,
+        setHeader(k, v) {
+          headers[k.toLowerCase()] = v;
+        },
+        writeHead(s) {
+          this.statusCode = s;
+        },
+        end(chunk) {
+          resolve({
+            status: this.statusCode,
+            headers,
+            json: chunk ? JSON.parse(chunk.toString()) : null,
+          });
+        },
+      };
+      vercelHandler(req, res);
+    });
+
+  const health = await invokeMock('GET', '/api/index?__path=health');
+  assert.equal(health.status, 200);
+  assert.equal(health.json.status, 'ok');
+  assert.equal(health.json.knowledgeBase.schemeCount, 13);
+
+  const assess = await invokeMock('POST', '/api/index?__path=schemes/assess', {
+    context: { patientAge: 74, state: 'Andhra Pradesh', district: 'Guntur', rationCard: 'white_rice' },
+  });
+  assert.equal(assess.status, 200);
+  assert.ok(assess.json.assessments.some((s) => s.schemeId === 'ab-pmjay-vaya-vandana'));
+
+  const conv = await invokeMock('POST', '/api/index?__path=voice/conversation', {
+    action: 'turn',
+    userText: 'I have a health card',
+    language: 'en',
+  });
+  assert.equal(conv.status, 200);
+  assert.equal(conv.json.intent, 'health_card_identification');
+  assert.ok(conv.json.quickOptions.some((o) => o.label.includes('ABHA')));
+
+  const bill = await invokeMock('POST', '/api/index?__path=bill-shield/analyze', {
+    items: [{ id: '1', description: 'Lab', quantity: 2, unitPrice: 500, billedAmount: 1500 }],
+  });
+  assert.equal(bill.status, 200);
+  assert.equal(bill.json.levelCounts.RED, 1);
+
+  const plan = await invokeMock('POST', '/api/index?__path=assistance/action-plan', {
+    context: { patientAge: 68, state: 'Andhra Pradesh', district: 'Guntur' },
+  });
+  assert.equal(plan.status, 200);
+  assert.ok(plan.json.actionPlan?.title);
+});

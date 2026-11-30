@@ -4,9 +4,18 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KNOWLEDGE_DIR = path.resolve(__dirname, '../knowledge');
-const SCHEMES_PATH = path.join(KNOWLEDGE_DIR, 'schemes.json');
-const CONCEPTS_PATH = path.join(KNOWLEDGE_DIR, 'insuranceConcepts.json');
-const INDEX_PATH = path.join(KNOWLEDGE_DIR, 'rag_index.json');
+
+export function resolveKnowledgeFile(filename) {
+  const localPath = path.join(KNOWLEDGE_DIR, filename);
+  if (fs.existsSync(localPath)) return localPath;
+  const cwdPath = path.resolve(process.cwd(), 'server', 'knowledge', filename);
+  if (fs.existsSync(cwdPath)) return cwdPath;
+  return localPath;
+}
+
+const SCHEMES_PATH = resolveKnowledgeFile('schemes.json');
+const CONCEPTS_PATH = resolveKnowledgeFile('insuranceConcepts.json');
+const INDEX_PATH = resolveKnowledgeFile('rag_index.json');
 
 const REQUIRED_SCHEME_FIELDS = [
   'id',

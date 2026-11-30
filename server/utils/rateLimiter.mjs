@@ -32,6 +32,24 @@ export function enforceRateLimit(req) {
 }
 
 export async function readBodyBuffer(req, maxBytes) {
+  // Vercel @vercel/node pre-parses request bodies on req.body; support both buffered and stream inputs
+  if (req.body !== undefined && req.body !== null) {
+    const buf = Buffer.isBuffer(req.body)
+      ? req.body
+      : typeof req.body === 'string'
+        ? Buffer.from(req.body, 'utf8')
+        : Buffer.from(JSON.stringify(req.body), 'utf8');
+    if (buf.length > maxBytes) {
+      throw new ApiError(
+        413,
+        'PAYLOAD_TOO_LARGE',
+        `Request payload exceeds the ${Math.round(maxBytes / (1024 * 1024))}MB safety limit.`,
+        { retryable: false }
+      );
+    }
+    return buf;
+  }
+
   const chunks = [];
   let total = 0;
 
@@ -52,6 +70,19 @@ export async function readBodyBuffer(req, maxBytes) {
 }
 
 export async function readJsonBody(req, maxBytes = 256 * 1024) {
+  if (req.body !== undefined && req.body !== null && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    const byteLen = Buffer.byteLength(JSON.stringify(req.body), 'utf8');
+    if (byteLen > maxBytes) {
+      throw new ApiError(
+        413,
+        'PAYLOAD_TOO_LARGE',
+        `Request payload exceeds the ${Math.round(maxBytes / (1024 * 1024))}MB safety limit.`,
+        { retryable: false }
+      );
+    }
+    return req.body;
+  }
+
   const buf = await readBodyBuffer(req, maxBytes);
   if (!buf.length) {
     throw new ApiError(400, 'BAD_REQUEST', 'Request body cannot be empty.');

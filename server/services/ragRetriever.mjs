@@ -1,10 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadKnowledgeBase, rebuildRetrievalIndex, tokenizeText } from '../scripts/knowledgeManager.mjs';
+import { loadKnowledgeBase, rebuildRetrievalIndex, resolveKnowledgeFile, tokenizeText } from '../scripts/knowledgeManager.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const INDEX_PATH = path.resolve(__dirname, '../knowledge/rag_index.json');
+const INDEX_PATH = resolveKnowledgeFile('rag_index.json');
 
 let cachedKnowledge = null;
 let cachedIndex = null;

@@ -836,8 +836,12 @@ export function AssistantPage() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => {
-                          if (sug.workflow === 'bill_shield') {
+                          if (sug.workflow === 'bill_shield' || sug.workflow === 'navigate:/bill-shield') {
                             navigate('/bill-shield');
+                            return;
+                          }
+                          if (sug.workflow?.startsWith('navigate:')) {
+                            navigate(sug.workflow.slice('navigate:'.length));
                             return;
                           }
                           void submitConfirmedInput(sug.prompt);

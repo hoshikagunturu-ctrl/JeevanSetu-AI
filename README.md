@@ -87,10 +87,11 @@ ALLOWED_ORIGIN=http://localhost:5173
 
 Then start both servers with `npm run server` and `npm run dev` (same as Option A) and open `http://localhost:5173/`.
 
-### Deployment Notes (Production / Hackathon Hosting)
-- **HTTPS Microphone Requirement**: Browsers block `navigator.mediaDevices.getUserMedia()` on non-HTTPS remote origins (`http://localhost` works locally, but public deployments must serve the frontend over **HTTPS**).
-- **Backend Hosting (Render / Railway / VPS)**: Set `HOST=0.0.0.0`, `NODE_ENV=production`, `ALLOWED_ORIGIN=https://your-frontend-domain.com`, and configure `SARVAM_API_KEY` as a private environment secret.
-- **Frontend Hosting (Vercel / Netlify / Nginx)**: Run `npm run build` to output `dist/` and proxy `/api/*` requests to your Node backend URL so browser calls remain same-origin without exposing keys.
+### Deployment Notes (Vercel Full-Stack & Hackathon Hosting)
+- **Vercel Serverless Architecture (`vercel.json` + `api/index.mjs`)**: All `/api/*` endpoints run as a unified Vercel Serverless Function (`api/index.mjs` -> `server/app.mjs`) with `server/knowledge/**` bundled automatically and SPA client routes rewritten to `/index.html`.
+- **HTTPS Microphone Requirement**: Browsers block `navigator.mediaDevices.getUserMedia()` on non-HTTPS remote origins (`https://*.vercel.app` works cleanly; `http://localhost` works locally).
+- **Vercel Environment Variables (Optional Live Voice)**: Core text assistant, RAG, Health Card Intelligence, Financial Aid Discovery, Demo Centre, and Bill Shield work on Vercel **without any environment variables**. To enable live Sarvam voice on Vercel, add `SARVAM_API_KEY` (and optional `SARVAM_STT_MODEL=saaras:v4`, `SARVAM_TTS_MODEL=bulbul:v3`) in **Vercel Project Settings -> Environment Variables** (never `VITE_`-prefixed) and redeploy.
+- **Standalone Node Hosting (Render / Railway / VPS)**: Set `HOST=0.0.0.0`, `NODE_ENV=production`, `ALLOWED_ORIGIN=https://your-frontend-domain.com`, and configure `SARVAM_API_KEY` privately.
 
 ---
 

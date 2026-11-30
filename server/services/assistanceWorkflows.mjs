@@ -2,9 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const CONTACTS_PATH = path.resolve(__dirname, '../knowledge/officialContacts.json');
-const HOSPITALS_PATH = path.resolve(__dirname, '../knowledge/hospitals.json');
+import { resolveKnowledgeFile } from '../scripts/knowledgeManager.mjs';
+
+const CONTACTS_PATH = resolveKnowledgeFile('officialContacts.json');
+const HOSPITALS_PATH = resolveKnowledgeFile('hospitals.json');
 
 let cachedContacts = null;
 let cachedHospitals = null;

@@ -505,6 +505,7 @@ export function FinancialAidPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-bold uppercase tracking-wider text-indigoDeep">
                       Showing {visibleSchemes.length} of {result?.assessments.length || 0} Verified Schemes
+                      {loading && result ? ' · Updating assessment…' : ''}
                     </p>
                     <button
                       type="button"
